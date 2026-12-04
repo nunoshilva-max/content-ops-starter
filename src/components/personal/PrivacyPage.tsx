@@ -2,6 +2,7 @@ import * as React from 'react';
 import ConsentBanner, { openConsent } from './ConsentBanner';
 import { useNavState } from './PersonalSite';
 import SiteHead from './SiteHead';
+import InkDefs from './InkDefs';
 import { profile, Lang } from './profile';
 import { ui } from './ui';
 import styles from './personal.module.css';
@@ -94,6 +95,7 @@ export default function PrivacyPage({ lang }: { lang: Lang }) {
     const navClass = useNavState();
     return (
         <div className={styles.site}>
+            <InkDefs />
             <SiteHead lang={lang} title={`${c.title} · ${profile.name}`} description={c.title} path="privacy/" />
             <header className={navClass}>
                 <a href={t.home} className={styles.logo} aria-label={profile.name}>

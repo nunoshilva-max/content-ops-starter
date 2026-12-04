@@ -3,6 +3,7 @@ import ConsentBanner, { openConsent } from './ConsentBanner';
 import ContactForm from './ContactForm';
 import FluidHero, { HeroPhrase } from './FluidHero';
 import SiteHead from './SiteHead';
+import InkDefs from './InkDefs';
 import { profile, tr, Lang, Experience } from './profile';
 import { ui } from './ui';
 import styles from './personal.module.css';
@@ -158,7 +159,7 @@ function Portrait({ lang }: { lang: Lang }) {
     const ring = `${profile.name} · ${profile.role} · ${tr(profile.location, lang)} · `;
     return (
         <figure className={`${styles.portrait} ${styles.reveal}`}>
-            <svg className={styles.portraitRing} viewBox="0 0 200 200" aria-hidden="true">
+            <svg className={`${styles.portraitRing} ${styles.rough}`} viewBox="0 0 200 200" aria-hidden="true">
                 <defs>
                     <path id="portrait-ring" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" />
                 </defs>
@@ -382,6 +383,7 @@ export default function PersonalSite({ lang }: { lang: Lang }) {
 
     return (
         <div className={styles.site}>
+            <InkDefs />
             <SiteHead
                 lang={lang}
                 title={`${profile.name} · ${tr(profile.tagline, lang)}`}

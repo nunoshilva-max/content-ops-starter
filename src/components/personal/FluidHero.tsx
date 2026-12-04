@@ -108,9 +108,9 @@ vec3 normalAt(vec3 p) {
 
 // Studio lighting: a white softbox above, a lime one on the right, a dim grey one on the left.
 vec3 env(vec3 d) {
-    vec3 c = vec3(0.015, 0.015, 0.025);
+    vec3 c = vec3(0.095, 0.09, 0.08);
     c += vec3(1.0) * smoothstep(0.5, 0.9, d.y) * smoothstep(0.95, 0.2, abs(d.x)) * 1.5;
-    c += vec3(0.8, 1.0, 0.36) * smoothstep(0.55, 0.95, d.x) * smoothstep(0.7, 0.0, abs(d.y)) * 0.9;
+    c += vec3(0.88, 0.38, 0.30) * smoothstep(0.55, 0.95, d.x) * smoothstep(0.7, 0.0, abs(d.y)) * 0.9;
     c += vec3(0.6) * smoothstep(0.6, 0.95, -d.x) * smoothstep(0.6, 0.0, abs(d.y - 0.15)) * 0.5;
     c += vec3(0.25, 0.25, 0.28) * smoothstep(0.0, -0.9, d.y) * 0.2;
     return c;
@@ -118,10 +118,10 @@ vec3 env(vec3 d) {
 
 vec3 backdrop(vec2 p, vec2 pool, float lineStrength) {
     // The site's background colour, with only a faint lime glow where the water is.
-    vec3 c = vec3(0.027, 0.027, 0.035);
+    vec3 c = vec3(0.106, 0.102, 0.09);
     vec2 d = p - pool;
     float glow = exp(-dot(d, d) * 2.2);
-    c += vec3(0.8, 1.0, 0.36) * glow * (0.02 + 0.02 * uCohesion);
+    c += vec3(0.88, 0.38, 0.30) * glow * (0.02 + 0.02 * uCohesion);
     // Fine diagonal hairlines, seen only through the drops, where the lens bends them.
     float lines = smoothstep(0.93, 1.0, abs(sin((p.x * 0.6 + p.y) * 42.0)));
     c += lines * 0.06 * glow * lineStrength;
@@ -160,7 +160,7 @@ void main() {
             vec3 rr = refract(rd, nor, 0.75);
 
             float caustic = pow(noise(pos * 2.5 + uTime * 0.5), 4.0);
-            vec3 tint = mix(vec3(0.55, 0.6, 0.66), vec3(0.7, 0.9, 0.35), 0.5 + 0.5 * nor.y);
+            vec3 tint = mix(vec3(0.55, 0.6, 0.66), vec3(0.88, 0.45, 0.36), 0.5 + 0.5 * nor.y);
             // A ball of water is a lens: the view through it is magnified and flipped.
             // (The hairlines are softened here: magnified, they would read as contour lines.)
             vec3 liquidCol = backdrop(p - rr.xy * 1.1, pool, 0.35) * vec3(0.85, 1.0, 1.15) * 1.25 + env(-rr) * 0.18;
@@ -180,7 +180,7 @@ void main() {
 
     vec2 uv = gl_FragCoord.xy / uRes;
     col *= 1.0 - 0.35 * dot(p * 0.9, p * 0.9);
-    col = mix(vec3(0.027, 0.027, 0.035), col, smoothstep(0.0, 0.2, uv.y));
+    col = mix(vec3(0.106, 0.102, 0.09), col, smoothstep(0.0, 0.2, uv.y));
     col += (hash(vec3(gl_FragCoord.xy, uTime)) - 0.5) * 0.02;
     gl_FragColor = vec4(col, 1.0);
 }

@@ -1,20 +1,70 @@
 .site {
-    --bg: #07070a;
-    --fg: #f2efe9;
-    --muted: rgba(242, 239, 233, 0.56);
-    --line: rgba(242, 239, 233, 0.14);
-    --accent: #cdff5c;
-    --violet: #7a3df5;
-    --sans: 'Inter Tight', system-ui, sans-serif;
+    /* Ink and paper ("tinta e papel"). The accent is the only thing allowed to stand out. */
+    --paper: #f3eee4;
+    --paper-deep: #e8e0d0;
+    --ink: #1b1a17;
+    --ink-soft: #5a554c; /* 6.6:1 on paper */
+    --rule: #cfc6b6;
+    --accent-ink: #b23a2b; /* 5.6:1 on paper */
+    --accent-on-dark: #e0604c; /* 4.9:1 on ink */
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --fg-soft: #2f2d29;
+    --muted: var(--ink-soft);
+    --line: var(--rule);
+    --accent: var(--accent-ink);
+    --sans: 'Newsreader', Georgia, serif;
     --serif: 'Instrument Serif', Georgia, serif;
+    --hand: 'Caveat', 'Bradley Hand', cursive;
     --gutter: clamp(16px, 4vw, 56px);
+    /* Hand-drawn rule: a slightly wavy line, roughened by its own displacement filter. */
+    --rule-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='8'%3E%3Cfilter id='r' filterUnits='userSpaceOnUse' x='0' y='0' width='1200' height='8'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .2' numOctaves='2' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='1.6'/%3E%3C/filter%3E%3Cpath d='M0 4.2C110 3.4 230 4.9 360 4.1S610 3.5 760 4.4 1010 4.8 1200 4.2' fill='none' stroke='%23b3a893' stroke-width='1.3' stroke-linecap='round' filter='url(%23r)'/%3E%3C/svg%3E");
     background: var(--bg);
     color: var(--fg);
     font-family: var(--sans);
     font-weight: 400;
+    font-optical-sizing: auto;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    font-variant-ligatures: common-ligatures;
+    hanging-punctuation: first allow-end last;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     min-height: 100vh;
+}
+
+/* Paper grain over everything: a fixed layer of SVG noise, never in the way of the pointer. */
+.site::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0.05;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Night pages (the hero, the work cards): paper text on ink. */
+.hero,
+.workArt {
+    --bg: var(--ink);
+    --fg: var(--paper);
+    --muted: rgba(243, 238, 228, 0.72);
+    --line: rgba(243, 238, 228, 0.22);
+    --accent: var(--accent-on-dark);
+}
+
+.hero {
+    background: var(--bg);
+    color: var(--fg);
+}
+
+/* Reusable roughening for drawings, frames and rules (filter defined in PersonalSite). */
+.rough {
+    filter: url(#rough);
+}
+
+.site p {
+    text-wrap: pretty;
 }
 
 .site em {
@@ -105,9 +155,9 @@
 /* Past the top of the page: a solid, blurred bar instead of blending into the content. */
 .navScrolled {
     mix-blend-mode: normal;
-    background: rgba(7, 7, 10, 0.8);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1px 0 var(--rule);
     padding-top: 14px;
     padding-bottom: 14px;
 }
@@ -163,13 +213,13 @@
 .navCta {
     padding: 10px 18px;
     border: 1px solid currentColor;
-    border-radius: 999px;
+    border-radius: 2px;
     transition: background 0.3s, color 0.3s;
 }
 
 .navCta:hover {
-    background: #fff;
-    color: #000;
+    background: var(--fg);
+    color: var(--bg);
 }
 
 @media (max-width: 640px) {
@@ -282,7 +332,7 @@
 }
 
 .heroFallback {
-    background: radial-gradient(40% 45% at 70% 40%, rgba(205, 255, 92, 0.12), transparent 70%), var(--bg);
+    background: var(--bg);
 }
 
 .heroInner {
@@ -305,14 +355,16 @@
 
 .heroTitle {
     font-size: clamp(44px, 9.2vw, 168px);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 0.92 !important;
-    letter-spacing: -0.055em;
+    letter-spacing: -0.01em;
     max-width: 15ch;
+    font-family: var(--serif);
+    text-wrap: balance;
 }
 
 .heroTitle em {
-    letter-spacing: -0.03em;
+    letter-spacing: -0.01em;
 }
 
 .line {
@@ -331,7 +383,7 @@
     gap: 24px;
     margin-top: clamp(28px, 5vh, 56px);
     padding-top: 20px;
-    border-top: 1px solid var(--line);
+    background: var(--rule-svg) 0 -3px / 1200px 8px repeat-x;
     font-size: clamp(15px, 1.3vw, 19px);
     animation: rise 1s 0.35s cubic-bezier(0.2, 0.9, 0.2, 1) both;
 }
@@ -457,9 +509,9 @@
 .label {
     display: flex;
     gap: 14px;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    font-size: 17px;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.08em;
     color: var(--muted);
     margin-bottom: clamp(32px, 6vh, 64px);
 }
@@ -481,10 +533,12 @@
 
 .statement {
     font-size: clamp(36px, 6.4vw, 112px);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 0.98 !important;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.01em;
     max-width: 16ch;
+    font-family: var(--serif);
+    text-wrap: balance;
 }
 
 .statement em {
@@ -542,7 +596,7 @@
     font-family: var(--sans);
     font-size: 11.5px;
     letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-variant-caps: all-small-caps;
 }
 
 @keyframes spin {
@@ -569,14 +623,14 @@
     max-width: 1100px;
     font-size: clamp(16px, 1.25vw, 19px);
     line-height: 1.55;
-    color: rgba(242, 239, 233, 0.8);
+    color: var(--fg-soft);
 }
 
 .numbers {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     margin-top: clamp(64px, 12vh, 128px);
-    border-top: 1px solid var(--line);
+    background: var(--rule-svg) 0 -3px / 1200px 8px repeat-x;
 }
 
 .numbers div {
@@ -602,9 +656,11 @@
 
 .numbers dd {
     font-size: clamp(48px, 6vw, 96px);
-    font-weight: 500;
-    letter-spacing: -0.05em;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     line-height: 1;
+    font-family: var(--serif);
+    text-wrap: balance;
 }
 
 .numbers dt {
@@ -651,10 +707,10 @@
     border: 0;
     text-align: left;
     aspect-ratio: 16 / 10;
-    border-radius: 6px;
+    border-radius: 2px;
     overflow: hidden;
     border: 1px solid var(--line);
-    background: radial-gradient(90% 120% at 0% 100%, hsl(var(--hue) 70% 45% / 0.28), transparent 60%), #0e0e13;
+    background: var(--ink);
     color: var(--fg);
     transition: border-color 0.4s, background-color 0.4s;
 }
@@ -684,7 +740,7 @@
 }
 
 .workCard:hover .workArt {
-    border-color: rgba(242, 239, 233, 0.35);
+    border-color: var(--ink-soft);
 }
 
 /* The project name and key number, set in type. */
@@ -722,8 +778,7 @@
     width: min(480px, 62%);
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 4px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    border-radius: 2px;
     opacity: 0;
     transform: translate(-50%, -46%) scale(0.96);
     transition: opacity 0.45s, transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
@@ -751,7 +806,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(7, 7, 10, 0.9), rgba(7, 7, 10, 0.25) 70%);
+    background: rgba(27, 26, 23, 0.72);
 }
 
 .workThumb .workImage,
@@ -777,7 +832,7 @@
     width: clamp(56px, 5vw, 76px);
     height: clamp(56px, 5vw, 76px);
     border-radius: 50%;
-    background: rgba(242, 239, 233, 0.92);
+    background: var(--paper);
     transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.3s;
 }
 
@@ -805,7 +860,7 @@
 .workArtPlaying,
 .workCard:hover .workArtPlaying {
     background: #000;
-    border-radius: 6px;
+    border-radius: 2px;
 }
 
 .workArtPlaying::after {
@@ -824,7 +879,7 @@
     display: table;
     margin-top: 22px;
     font-size: 15px;
-    border-bottom: 1px solid var(--line);
+    background: var(--rule-svg) 0 calc(100% + 3px) / 1200px 8px repeat-x;
     padding-bottom: 4px;
     transition: color 0.3s, border-color 0.3s;
 }
@@ -840,16 +895,18 @@
     font-size: 14px;
     color: var(--muted);
     padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
+    background: var(--rule-svg) 0 calc(100% + 3px) / 1200px 8px repeat-x;
 }
 
 .workMeta h3 {
     font-size: clamp(34px, 4.4vw, 72px);
-    font-weight: 500;
-    letter-spacing: -0.05em;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     line-height: 1 !important;
     margin: 20px 0 24px;
     transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+    font-family: var(--serif);
+    text-wrap: balance;
 }
 
 .workCard:hover h3 {
@@ -859,7 +916,7 @@
 .workMeta li {
     font-size: 16px;
     line-height: 1.5;
-    color: rgba(242, 239, 233, 0.8);
+    color: var(--fg-soft);
     padding: 6px 0;
 }
 
@@ -872,7 +929,7 @@
     display: inline-block;
     margin-top: 18px;
     padding: 8px 14px;
-    border-radius: 999px;
+    border-radius: 2px;
     background: var(--accent);
     color: var(--bg);
     font-size: 13px;
@@ -884,13 +941,13 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     counter-reset: bring;
-    border-top: 1px solid var(--line);
+    background: var(--rule-svg) 0 -3px / 1200px 8px repeat-x;
 }
 
 .bring li {
     counter-increment: bring;
     padding: 28px 28px 40px 0;
-    border-bottom: 1px solid var(--line);
+    background: var(--rule-svg) 0 calc(100% + 3px) / 1200px 8px repeat-x;
 }
 
 .bring li::before {
@@ -915,7 +972,7 @@
 
 /* Path */
 .path {
-    border-top: 1px solid var(--line);
+    background: var(--rule-svg) 0 -3px / 1200px 8px repeat-x;
 }
 
 .path li {
@@ -924,7 +981,7 @@
     gap: 16px 32px;
     align-items: baseline;
     padding: 32px 0;
-    border-bottom: 1px solid var(--line);
+    background: var(--rule-svg) 0 calc(100% + 3px) / 1200px 8px repeat-x;
     transition: padding 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 1s cubic-bezier(0.2, 0.9, 0.2, 1),
         transform 1s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
@@ -948,7 +1005,7 @@
     align-items: center;
     gap: 12px;
     padding: 24px 0;
-    border-bottom: 1px solid var(--line);
+    background: var(--rule-svg) 0 calc(100% + 3px) / 1200px 8px repeat-x;
     font-size: 15px;
     color: var(--muted);
     cursor: pointer;
@@ -981,7 +1038,7 @@
 }
 
 .pathMore .path {
-    border-top: 0;
+    background: none;
 }
 
 .pathPeriod {
@@ -1024,7 +1081,7 @@
 
 .pathText {
     line-height: 1.55;
-    color: rgba(242, 239, 233, 0.8);
+    color: var(--fg-soft);
 }
 
 /* Recognition */
@@ -1046,7 +1103,7 @@
     gap: 16px;
     align-items: baseline;
     padding: 20px 0;
-    border-bottom: 1px solid var(--line);
+    background: var(--rule-svg) 0 calc(100% + 3px) / 1200px 8px repeat-x;
 }
 
 .recognition li span {
@@ -1077,8 +1134,8 @@
 }
 
 .side h3 {
-    font-size: 13px;
-    text-transform: uppercase;
+    font-size: 16px;
+    font-variant-caps: all-small-caps;
     letter-spacing: 0.12em;
     color: var(--muted);
     margin: 0 0 16px;
@@ -1087,7 +1144,7 @@
 .side p {
     line-height: 1.5;
     margin-bottom: 18px;
-    color: rgba(242, 239, 233, 0.8);
+    color: var(--fg-soft);
 }
 
 .side p + h3 {
@@ -1102,9 +1159,11 @@
 /* Writing */
 .writingHead h3 {
     font-size: clamp(30px, 3.6vw, 56px);
-    font-weight: 500;
-    letter-spacing: -0.045em;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     line-height: 1.05 !important;
+    font-family: var(--serif);
+    text-wrap: balance;
 }
 
 .writingHead p {
@@ -1136,7 +1195,7 @@
     align-items: center;
     gap: 12px;
     padding: 18px 28px;
-    border-radius: 999px;
+    border-radius: 2px;
     background: var(--accent);
     color: var(--bg);
     font-size: 17px;
@@ -1159,7 +1218,7 @@
 
 .issues {
     margin-top: clamp(40px, 7vh, 72px);
-    border-top: 1px solid var(--line);
+    background: var(--rule-svg) 0 -3px / 1200px 8px repeat-x;
 }
 
 .issues a {
@@ -1168,7 +1227,7 @@
     gap: 8px 32px;
     align-items: baseline;
     padding: 26px 0;
-    border-bottom: 1px solid var(--line);
+    background: var(--rule-svg) 0 calc(100% + 3px) / 1200px 8px repeat-x;
     transition: padding 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
@@ -1228,10 +1287,7 @@
     max-width: 20ch;
     margin-left: auto;
     text-align: right;
-    background: linear-gradient(100deg, var(--fg) 30%, var(--violet) 70%, #ff5c4d);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--fg);
 }
 
 /* The ocean from the hero settles as a moving waterline under the quote. */
@@ -1250,7 +1306,7 @@
 }
 
 .writing blockquote::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%237a3df5'/%3E%3Cstop offset='1' stop-color='%2333a1ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 14 C 40 2, 80 2, 120 14 S 200 26, 240 14' fill='none' stroke='url(%23g)' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14 C 40 2, 80 2, 120 14 S 200 26, 240 14' fill='none' stroke='%231b1a17' stroke-width='1.3'/%3E%3C/svg%3E");
     opacity: 0.7;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 90%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 30%, #000 90%, transparent);
@@ -1258,7 +1314,7 @@
 
 .writing blockquote::before {
     bottom: -42px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14 C 40 4, 80 4, 120 14 S 200 24, 240 14' fill='none' stroke='%23ff5c4d' stroke-width='1'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14 C 40 4, 80 4, 120 14 S 200 24, 240 14' fill='none' stroke='%23b23a2b' stroke-width='1'/%3E%3C/svg%3E");
     opacity: 0.35;
     animation-duration: 14s;
     animation-direction: reverse;
@@ -1280,12 +1336,13 @@
 .contactBig {
     display: inline-block;
     font-size: clamp(64px, 16vw, 280px);
-    font-weight: 500;
-    letter-spacing: -0.065em;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     line-height: 0.9;
     transition: color 0.4s;
+    font-family: var(--serif);
+    text-wrap: balance;
 }
-
 
 .contactRow {
     display: flex;
@@ -1293,7 +1350,7 @@
     gap: 16px 40px;
     margin-top: clamp(48px, 10vh, 112px);
     padding-top: 24px;
-    border-top: 1px solid var(--line);
+    background: var(--rule-svg) 0 -3px / 1200px 8px repeat-x;
     font-size: 15px;
 }
 
@@ -1327,8 +1384,8 @@
 }
 
 .topics legend {
-    font-size: 13px;
-    text-transform: uppercase;
+    font-size: 16px;
+    font-variant-caps: all-small-caps;
     letter-spacing: 0.12em;
     color: var(--muted);
     margin-bottom: 18px;
@@ -1344,7 +1401,7 @@
     display: inline-block;
     padding: 12px 20px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 2px;
     font-size: clamp(15px, 1.2vw, 18px);
     transition: background 0.3s, color 0.3s, border-color 0.3s;
     cursor: pointer;
@@ -1386,7 +1443,7 @@
     flex-direction: column;
     gap: 6px;
     padding: 16px 0 12px;
-    border-bottom: 1px solid var(--line);
+    background: var(--rule-svg) 0 calc(100% + 3px) / 1200px 8px repeat-x;
     transition: border-color 0.3s;
 }
 
@@ -1413,7 +1470,7 @@
 }
 
 .field ::placeholder {
-    color: rgba(242, 239, 233, 0.28);
+    color: var(--ink-soft);
 }
 
 .formFoot {
@@ -1429,7 +1486,7 @@
     align-items: center;
     gap: 14px;
     padding: 20px 32px;
-    border-radius: 999px;
+    border-radius: 2px;
     background: var(--fg);
     color: var(--bg);
     font-size: 18px;
@@ -1454,7 +1511,7 @@
 }
 
 .formError {
-    color: #ff7a6b;
+    color: var(--accent);
 }
 
 .formError a,
@@ -1509,9 +1566,11 @@
 
 .formDoneTitle {
     font-size: clamp(32px, 4vw, 64px);
-    letter-spacing: -0.045em;
+    letter-spacing: -0.01em;
     color: var(--fg);
     margin-bottom: 12px;
+    font-family: var(--serif);
+    text-wrap: balance;
 }
 
 .formDoneTitle em {
@@ -1528,8 +1587,8 @@
     font-size: 13px;
     letter-spacing: 0.12em;
     padding: 6px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 999px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
 }
 
 .navLinks .langSwitch::after {
@@ -1555,9 +1614,9 @@
 
 .subLabel {
     margin: clamp(48px, 8vh, 88px) 0 24px;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 400;
-    text-transform: uppercase;
+    font-variant-caps: all-small-caps;
     letter-spacing: 0.12em;
     color: var(--muted);
 }
@@ -1595,8 +1654,8 @@
     margin: 0;
     padding: 28px;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background: rgba(242, 239, 233, 0.03);
+    border-radius: 2px;
+    background: var(--paper-deep);
 }
 
 .quotesTrack blockquote {
@@ -1628,7 +1687,7 @@
 }
 
 .quotesMore a {
-    border-bottom: 1px solid var(--line);
+    background: var(--rule-svg) 0 calc(100% + 3px) / 1200px 8px repeat-x;
     padding-bottom: 4px;
     transition: color 0.3s, border-color 0.3s;
 }
@@ -1672,12 +1731,11 @@
     max-width: 420px;
     padding: 20px 22px;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background: rgba(16, 16, 22, 0.94);
-    backdrop-filter: blur(10px);
-    font-size: 15px;
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--paper);
+        font-size: 15px;
     line-height: 1.5;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
 @media (max-width: 480px) {
@@ -1701,7 +1759,7 @@
 .consentAccept,
 .consentDecline {
     padding: 10px 18px;
-    border-radius: 999px;
+    border-radius: 2px;
     font-size: 14px;
     font-weight: 500;
     transition: background 0.3s, color 0.3s, border-color 0.3s;
@@ -1734,10 +1792,12 @@
 
 .privacy h1 {
     font-size: clamp(40px, 6vw, 80px);
-    font-weight: 500;
-    letter-spacing: -0.05em;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     line-height: 1 !important;
     margin-top: 32px;
+    font-family: var(--serif);
+    text-wrap: balance;
 }
 
 .privacy h2 {
@@ -1748,7 +1808,7 @@
 }
 
 .privacy p {
-    color: rgba(242, 239, 233, 0.8);
+    color: var(--fg-soft);
     margin-bottom: 14px;
 }
 
@@ -1817,4 +1877,11 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+}
+
+/* Headings are set in Instrument Serif (the small section labels stay in the text face). */
+.site :is(h1, h2, h3, h4):not(.label) {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.005em;
 }
