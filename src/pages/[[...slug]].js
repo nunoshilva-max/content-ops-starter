@@ -2,14 +2,14 @@ import React from 'react';
 import Head from 'next/head';
 import { allContent } from '../utils/local-content';
 import { getComponent } from '../components/components-registry';
-import PersonalSite from '../components/personal/PersonalSite';
+import InkHome from '../components/personal/InkHome';
 import { resolveStaticProps } from '../utils/static-props-resolvers';
 import { resolveStaticPaths } from '../utils/static-paths-resolvers';
 import { seoGenerateTitle, seoGenerateMetaTags, seoGenerateMetaDescription } from '../utils/seo-utils';
 
 function Page(props) {
     if (props.personal) {
-        return <PersonalSite lang="en" />;
+        return <InkHome lang="en" />;
     }
     const { page, site } = props;
     const { modelName } = page.__metadata;

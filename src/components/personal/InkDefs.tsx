@@ -8,6 +8,11 @@ export default function InkDefs() {
                     <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
                     <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
                 </filter>
+                {/* Gentler, longer wobble for thin rules, so a 1px line bends without breaking. */}
+                <filter id="rough-line" x="0" y="-200%" width="100%" height="500%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.3" numOctaves="2" seed="3" result="noise" />
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
             </defs>
         </svg>
     );

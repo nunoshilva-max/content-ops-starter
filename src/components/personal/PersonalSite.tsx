@@ -331,7 +331,8 @@ function SectionLabel({ index, heading = true, children }: { index: string; head
     );
 }
 
-export default function PersonalSite({ lang }: { lang: Lang }) {
+// The full one-page site from before the redesign. Served at /about while the new CV page is built.
+export default function PersonalSite({ lang, path = '' }: { lang: Lang; path?: string | Record<Lang, string> }) {
     useReveal();
     const navClass = useNavState();
     const t = ui[lang];
@@ -388,7 +389,7 @@ export default function PersonalSite({ lang }: { lang: Lang }) {
                 lang={lang}
                 title={`${profile.name} · ${tr(profile.tagline, lang)}`}
                 description={`${profile.name} · ${tr(profile.eyebrow, lang)}. ${tr(profile.heroLine, lang)}`}
-                path=""
+                path={path}
             />
             <Cursor />
 

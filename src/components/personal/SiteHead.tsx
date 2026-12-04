@@ -7,8 +7,9 @@ const ORIGIN = `https://${profile.domain}`;
 // Shared <head> for the personal site: title, description, share previews, language
 // alternates, icons and fonts. `path` is the page path after the language prefix,
 // e.g. '' for the home page or 'privacy/'.
-export default function SiteHead({ lang, title, description, path }: { lang: Lang; title: string; description: string; path: string }) {
-    const url = (l: Lang) => `${ORIGIN}${ui[l].home}${path}`;
+// A page whose path differs between languages (/about/ and /pt/sobre/) passes one per language.
+export default function SiteHead({ lang, title, description, path }: { lang: Lang; title: string; description: string; path: string | Record<Lang, string> }) {
+    const url = (l: Lang) => `${ORIGIN}${ui[l].home}${typeof path === 'string' ? path : path[l]}`;
     const image = `${ORIGIN}/og-image${lang === 'pt' ? '-pt' : ''}.png`;
     const person = {
         '@context': 'https://schema.org',
