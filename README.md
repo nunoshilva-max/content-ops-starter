@@ -1,84 +1,37 @@
-# Content Ops Starter
+# nuno-silva.com
 
-![Content Ops Starter](https://assets.stackbit.com/docs/content-ops-starter-thumb.png)
+Nuno Silva's personal site: the MPGA newsletter, a CV and a way to get in touch. Ink on paper:
+hand-drawn engravings and pen marks, one red accent, very little JavaScript.
 
-Netlify starter that's made for customization with a flexible content model, component library, [visual editing](https://docs.netlify.com/visual-editor/overview/) and [Git Content Source](https://docs.netlify.com/create/content-sources/git/).
+## Run it
 
-**⚡ View demo:** [https://content-ops-starter.netlify.app/](https://content-ops-starter.netlify.app/)
-
-## Table of Contents
-
-- [Deploying to Netlify](#deploying-to-netlify)
-- [Develop with Netlify Visual Editor Locally](#develop-with-netlify-visual-editor-locally)
-- [Building for production](#building-for-production)
-- [Setting Up Algolia Search](#setting-up-algolia-search)
-- [Next Steps](#next-steps)
-- [Support](#support)
-
-## Deploying to Netlify
-
-If you click "Deploy to Netlify" button, it will create a new repo for you that looks exactly like this one, and sets that repo up immediately for deployment on Netlify.
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/content-ops-starter)
-
-## Develop with Netlify Visual Editor Locally
-
-The typical development process is to begin by working locally. Clone this repository, then run `npm install` in its root directory.
-
-Run the Next.js development server:
-
-```txt
-cd content-ops-starter
-npm run dev
+```
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Install the [Netlify Visual Editor CLI](https://www.npmjs.com/package/@stackbit/cli). Then open a new terminal window in the same project directory and run the Netlify visual editor dev server:
+Netlify builds and publishes the `main` branch (see `netlify.toml`).
 
-```txt
-npm install -g @stackbit/cli
-stackbit dev
-```
+## Where things are
 
-This outputs your own Netlify visual editor URL. Open this, register, or sign in, and you will be directed to Netlify's visual editor for your new project.
+| What | Where |
+|---|---|
+| Pages (EN and PT) | `src/pages/` (`index`, `about`, `writing`, `privacy`, and the same under `pt/`) |
+| Page components | `src/components/personal/` |
+| Facts: CV, work, talks, clients | `src/components/personal/profile.ts` |
+| Interface words and the prologue | `src/components/personal/homeText.ts`, `ui.ts` |
+| MPGA editions | `content/mpga.json`, how-to in `content/MPGA-README.md` |
+| Styles | `src/components/personal/ink.module.css`; reset and fonts in `src/css/ink.css` |
+| Engravings, pen marks, signature | `public/assets/hand/` (see its README) |
+| The only script (motion, draft, consent, form, films) | `public/ink.js` |
+| Contact form email | `src/pages/api/contact.js` |
 
-![Next.js Dev + Visual Editor Dev](https://assets.stackbit.com/docs/next-dev-stackbit-dev.png)
+The pages are static HTML and ship no React runtime (`unstable_runtimeJS: false`); everything
+works without JavaScript, and motion is skipped for visitors who ask for reduced motion.
 
-## Building for production
+## Settings (Netlify environment variables)
 
-To build a static site for production, run the following command
-
-```shell
-npm run build
-```
-
-## Setting Up Algolia Search
-
-This starter includes Algolia search integration. To set it up:
-
-1. Create an [Algolia](https://www.algolia.com/) account
-2. Create a new application and index
-3. Set the following environment variables:
-   - `NEXT_PUBLIC_ALGOLIA_APP_ID` - Your Algolia application ID
-   - `NEXT_PUBLIC_ALGOLIA_SEARCH_API_KEY` - Your Algolia search-only API key
-   - `NEXT_PUBLIC_ALGOLIA_INDEX_NAME` - Your index name
-
-## Chat Window
-
-Every page shows a floating chat button that opens a banking assistant. It answers questions about Banco Best's products and services and general banking topics from Banco de Portugal, using web search limited to those sites and listing the pages it used as sources. Replies are streamed from Claude through the `/api/chat` route.
-
-Set these environment variables:
-
-- `ANTHROPIC_API_KEY` - Your Anthropic API key (server-side only, never exposed to the browser). Web search must be enabled for your organization in the Claude Console.
-- `CHAT_SEARCH_DOMAINS` (optional) - Comma-separated domains the assistant may search (default: `bancobest.pt,bportugal.pt`)
-- `CHAT_SYSTEM_PROMPT` (optional) - Replaces the built-in instructions in `src/pages/api/chat.js`
-
-## Next Steps
-
-Here are a few suggestions on what to do next if you're new to Netlify visual editor:
-
-- Learn [Netlify visual editor overview](https://docs.netlify.com/visual-editor/visual-editing/)
-- Check [Netlify visual editor reference documentation](https://visual-editor-reference.netlify.com/)
-
-## Support
-
-If you get stuck along the way, get help in our [support forums](https://answers.netlify.com/).
+- `RESEND_API_KEY`: API key from resend.com, used to email contact form messages.
+- `CONTACT_TO_EMAIL`: where those messages are delivered.
+- `CONTACT_FROM_EMAIL` (optional): the sender, once a domain is verified in Resend.

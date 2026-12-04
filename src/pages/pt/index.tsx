@@ -1,6 +1,6 @@
 import InkHome from '../../components/personal/InkHome';
 
-// Portuguese version of the nuno-silva.com home page; the English one is served by [[...slug]].js.
+// Portuguese version of the nuno-silva.com home page; the English one is src/pages/index.tsx.
 export default function HomePt() {
     return <InkHome lang="pt" />;
 }
