@@ -61,3 +61,6 @@ export async function getStaticProps({ params }) {
 }
 
 export default Page;
+
+// Static HTML: the page ships no React runtime. Interactivity lives in public/ink.js.
+export const config = { unstable_runtimeJS: false };

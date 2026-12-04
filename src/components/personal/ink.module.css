@@ -741,6 +741,30 @@
     color: var(--ink-soft);
 }
 
+/* Without JavaScript: hidden things stay hidden, and controls that need the script are not
+   offered. public/ink.js runs only when <html> has .js (see _document.tsx). */
+.page [hidden] {
+    display: none !important;
+}
+
+.needsJs {
+    display: none !important;
+}
+
+:global(.js) .needsJs {
+    display: revert !important;
+}
+
+/* The contact form's answer after a plain (no-JavaScript) post: /api/contact sends the browser
+   back to #sent or #send-error. */
+.page .formError.targetShow:target {
+    display: block !important;
+}
+
+.page .formDone.targetShow:target {
+    display: flex !important;
+}
+
 /* Motion (phase 5). Everything below only applies when <html> has .motion: JavaScript is
    running and the visitor has not asked for reduced motion (see _document.tsx, InkDefs.tsx).
    Without it, every drawing and line is simply on the page. */

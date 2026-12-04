@@ -1,38 +1,7 @@
-import * as React from 'react';
-
 // SVG filters shared by the whole site. `#rough` gives drawings, frames and rules an imperfect,
-// hand-inked edge: a little noise displaces every line by one or two pixels.
-//
-// It also runs the site's one bit of motion bookkeeping. When motion is allowed (the inline
-// script in _document.tsx adds .motion to <html>), elements marked data-reveal (the prologue
-// engravings, painted in with a brush) and data-draw (rules and pen marks, drawn as they come
-// into view) get .is-in once, the first time they are on screen. Without JavaScript or with
-// reduced motion there is no .motion class and everything is simply there.
+// hand-inked edge: a little noise displaces every line by one or two pixels. `#goo` melts the
+// ink where the prologue's drop lands. The motion that uses them lives in public/ink.js.
 export default function InkDefs() {
-    React.useEffect(() => {
-        const root = document.documentElement;
-        (window as unknown as { __inkMotion?: boolean }).__inkMotion = true;
-        if (!root.classList.contains('motion')) return;
-        // Pen marks start fully clipped, and a clipped element never counts as visible, so those
-        // are watched through their parent instead.
-        const targets = new Map<Element, Element[]>();
-        document.querySelectorAll('[data-reveal], [data-draw]').forEach((item) => {
-            const watched = item.tagName === 'svg' || item.hasAttribute('data-reveal') ? item : item.parentElement || item;
-            targets.set(watched, [...(targets.get(watched) || []), item]);
-        });
-        const io = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    if (!entry.isIntersecting) continue;
-                    targets.get(entry.target)?.forEach((item) => item.classList.add('is-in'));
-                    io.unobserve(entry.target);
-                }
-            },
-            { threshold: 0.15 }
-        );
-        targets.forEach((_, watched) => io.observe(watched));
-        return () => io.disconnect();
-    }, []);
     return (
         <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
             <defs>

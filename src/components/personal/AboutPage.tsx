@@ -12,51 +12,26 @@ import styles from './ink.module.css';
 
 // /about and /pt/sobre: the full story and CV, in ink and paper.
 
-// YouTube thumbnail in duotone with a halftone screen. Tries the fallback size once; YouTube
-// answers a missing maxresdefault with a 120×90 grey placeholder, so tiny images count as failures.
+// YouTube thumbnail in duotone with a halftone screen. public/ink.js tries the fallback size
+// once if the first one is missing.
 function WorkImage({ src, fallback }: { src: string; fallback?: string }) {
-    const [current, setCurrent] = React.useState(src);
-    const [failed, setFailed] = React.useState(false);
-    const ref = React.useRef<HTMLImageElement>(null);
-    const fail = React.useCallback(() => {
-        if (fallback && current !== fallback) setCurrent(fallback);
-        else setFailed(true);
-    }, [current, fallback]);
-    const check = React.useCallback(() => {
-        const img = ref.current;
-        if (img?.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) fail();
-    }, [fail]);
-    React.useEffect(check, [check]);
-    if (failed) return null;
     return (
         <img
-            ref={ref}
-            src={current}
+            src={src}
             alt=""
             loading="lazy"
             decoding="async"
-            className={current.includes('/hqdefault') ? `${styles.workImage} ${styles.workImageLetterbox}` : styles.workImage}
-            onLoad={check}
-            onError={fail}
+            className={src.includes('/hqdefault') ? `${styles.workImage} ${styles.workImageLetterbox}` : styles.workImage}
+            data-fallback={fallback || ''}
+            data-letterbox={styles.workImageLetterbox}
         />
     );
 }
 
-// The film only loads when asked for; until then, the treated thumbnail and a drawn play mark.
+// The film only loads when asked for (public/ink.js swaps the button for the player); until
+// then, the treated thumbnail and a drawn play mark. Without JavaScript the link below the title
+// still opens the film on YouTube.
 function WorkFilm({ work, lang }: { work: Work; lang: Lang }) {
-    const [playing, setPlaying] = React.useState(false);
-    if (playing && work.youtube) {
-        return (
-            <div className={`${styles.workArt} ${styles.workPlaying}`}>
-                <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${work.youtube}?autoplay=1&rel=0&playsinline=1`}
-                    title={`${work.client}: ${work.title}`}
-                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
-                />
-            </div>
-        );
-    }
     const inner = (
         <>
             {work.image && <WorkImage src={work.image} fallback={work.imageFallback} />}
@@ -71,7 +46,7 @@ function WorkFilm({ work, lang }: { work: Work; lang: Lang }) {
     );
     if (!work.youtube) return <div className={styles.workArt}>{inner}</div>;
     return (
-        <button type="button" className={styles.workArt} onClick={() => setPlaying(true)}>
+        <button type="button" className={styles.workArt} data-youtube={work.youtube} data-title={`${work.client}: ${work.title}`} data-playing={styles.workPlaying}>
             <span className={styles.srOnly}>
                 {ui[lang].play}: {work.title}
             </span>

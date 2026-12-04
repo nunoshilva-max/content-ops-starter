@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { openConsent } from './ConsentBanner';
 import { editions, Edition, profile, Lang } from './profile';
 import { homeText } from './homeText';
 import { ui } from './ui';
@@ -118,7 +117,7 @@ export function InkFooter({ lang }: { lang: Lang }) {
                     LinkedIn <span aria-hidden="true">↗</span>
                 </a>
                 <a href={t.privacyPath}>{t.footerPrivacy}</a>
-                <button type="button" className={styles.linkButton} onClick={openConsent}>
+                <button type="button" className={`${styles.linkButton} ${styles.needsJs}`} data-open-consent="">
                     {t.consent.manage}
                 </button>
                 <span className={styles.footerNote}>

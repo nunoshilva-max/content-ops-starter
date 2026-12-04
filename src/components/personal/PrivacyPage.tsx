@@ -1,4 +1,4 @@
-import ConsentBanner, { openConsent } from './ConsentBanner';
+import ConsentBanner from './ConsentBanner';
 import SiteHead from './SiteHead';
 import InkDefs from './InkDefs';
 import { InkFooter, InkNav } from './InkParts';
@@ -111,7 +111,7 @@ export default function PrivacyPage({ lang }: { lang: Lang }) {
                         ))}
                     </section>
                 ))}
-                <button type="button" className={styles.ghostInk} onClick={openConsent}>
+                <button type="button" className={`${styles.ghostInk} ${styles.needsJs}`} data-open-consent="">
                     {t.consent.manage}
                 </button>
             </main>
