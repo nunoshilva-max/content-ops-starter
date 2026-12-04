@@ -1,6 +1,5 @@
-import PersonalSite from '../../components/personal/PersonalSite';
+import AboutPage from '../../components/personal/AboutPage';
 
-// Página do CV. Por agora mostra o site completo de antes do redesign (a fase 3 substitui-a).
 export default function SobrePt() {
-    return <PersonalSite lang="pt" path={{ en: 'about/', pt: 'sobre/' }} />;
+    return <AboutPage lang="pt" />;
 }

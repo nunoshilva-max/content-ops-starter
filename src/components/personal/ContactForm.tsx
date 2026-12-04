@@ -1,13 +1,14 @@
 import * as React from 'react';
 import { profile, tr, Lang } from './profile';
 import { ui } from './ui';
-import styles from './personal.module.css';
+import defaultStyles from './personal.module.css';
 
 // Posts to /api/contact, which emails the message through Resend. The chosen topic sets the email subject.
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-export default function ContactForm({ lang }: { lang: Lang }) {
+// `styles` lets each design supply its own class names (the same names as in personal.module.css).
+export default function ContactForm({ lang, styles = defaultStyles }: { lang: Lang; styles?: Record<string, string> }) {
     const t = ui[lang].form;
     const topics = profile.contactTopics;
     const [topic, setTopic] = React.useState(topics[0]);

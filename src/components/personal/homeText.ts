@@ -54,7 +54,20 @@ export const homeText = {
         contactTitle: ['Let’s ', 'talk.'],
         contactText: 'Talks, juries, press, MPGA or a project with WYcreative: tell me what you have in mind.',
         contactLink: 'Write to me',
-        newWindow: '(opens LinkedIn)'
+        newWindow: '(opens LinkedIn)',
+        about: {
+            title: 'About',
+            description: 'Thirty years building digital, 22 of them running Wiz Interactive. Work, talks, path, recognition and how to reach me.',
+            // The numbers that used to be counters, told as a sentence.
+            numbers: 'Along the way: more than 100 clients, more than 75 national and international awards, and Digital Agency of the Year twice.',
+            // What used to be "What I bring", in one sentence.
+            bring: 'What I bring: client and stakeholder management, from day-to-day delivery to C-level conversations; digital strategy, from roadmap to execution; operational leadership (P&L, team building, process); and technology chosen for ROI, not hype.',
+            recognitionEducation: 'Recognition and education',
+            recognition: 'Recognition',
+            award: 'Award',
+            latestFrom: 'Latest from MPGA',
+            portrait: 'Portrait of Nuno Silva'
+        }
     },
     pt: {
         aboutPath: '/pt/sobre/',
@@ -103,7 +116,18 @@ export const homeText = {
         contactTitle: ['Vamos ', 'falar.'],
         contactText: 'Palestras, júris, imprensa, a MPGA ou um projeto com a WYcreative: diga-me o que tem em mente.',
         contactLink: 'Escrever-me',
-        newWindow: '(abre o LinkedIn)'
+        newWindow: '(abre o LinkedIn)',
+        about: {
+            title: 'Sobre',
+            description: 'Trinta anos a construir digital, 22 deles à frente da Wiz Interactive. Trabalho, palestras, percurso, reconhecimento e como falar comigo.',
+            numbers: 'Pelo caminho: mais de 100 clientes, mais de 75 prémios nacionais e internacionais e duas vezes Agência Digital do Ano.',
+            bring: 'O que trago: gestão de clientes e stakeholders, da entrega do dia a dia às conversas com a administração; estratégia digital, do roadmap à execução; liderança operacional (P&L, construção de equipas, processos); e tecnologia escolhida pelo retorno, não pela moda.',
+            recognitionEducation: 'Reconhecimento e formação',
+            recognition: 'Reconhecimento',
+            award: 'Prémio',
+            latestFrom: 'Últimas da MPGA',
+            portrait: 'Retrato de Nuno Silva'
+        }
     }
 } satisfies Record<Lang, unknown>;
 

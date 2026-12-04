@@ -13,6 +13,15 @@ export default function InkDefs() {
                     <feTurbulence type="fractalNoise" baseFrequency="0.012 0.3" numOctaves="2" seed="3" result="noise" />
                     <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
                 </filter>
+                {/* Duotone, ink on paper: any photo becomes shades between --ink and --paper. */}
+                <filter id="duotone" colorInterpolationFilters="sRGB">
+                    <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+                    <feComponentTransfer>
+                        <feFuncR type="table" tableValues="0.106 0.953" />
+                        <feFuncG type="table" tableValues="0.102 0.933" />
+                        <feFuncB type="table" tableValues="0.09 0.894" />
+                    </feComponentTransfer>
+                </filter>
             </defs>
         </svg>
     );

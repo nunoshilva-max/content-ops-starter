@@ -198,8 +198,16 @@ function Contact({ lang }: { lang: Lang }) {
     );
 }
 
+// Sections that used to live on the one-page home now live on the CV page; old links such as
+// /#work or /pt/#contact are sent there (anchors never reach the server, so this runs here).
+const MOVED: Record<string, string> = { about: 'about', work: 'work', speaking: 'speaking', bring: 'about', path: 'path', recognition: 'recognition', testimonials: 'testimonials', contact: 'contact' };
+
 export default function InkHome({ lang }: { lang: Lang }) {
     const other = lang === 'en' ? 'pt' : 'en';
+    React.useEffect(() => {
+        const target = MOVED[window.location.hash.slice(1)];
+        if (target) window.location.replace(`${homeText[lang].aboutPath}#${target}`);
+    }, [lang]);
     return (
         <div className={styles.page}>
             <InkDefs />
