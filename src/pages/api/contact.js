@@ -22,9 +22,14 @@ export default async function handler(req, res) {
     }
 
     const body = req.body || {};
+    // A plain form post (no JavaScript) is sent back to the contact section, where CSS shows the
+    // #sent or #send-error message; the script's JSON request gets a JSON answer.
+    const isForm = (req.headers['content-type'] || '').includes('application/x-www-form-urlencoded');
+    const back = body.lang === 'pt' ? '/pt/sobre/' : '/about/';
+    const send = (status, payload) => (isForm ? res.redirect(303, `${back}${status < 300 ? '#sent' : '#send-error'}`) : res.status(status).send(payload));
     // Bots fill the hidden honeypot field; pretend it worked.
     if (body['bot-field']) {
-        return res.status(200).send({ ok: true });
+        return send(200, { ok: true });
     }
 
     const topic = profile.contactTopics.find((item) => item.value === body.topic) || profile.contactTopics[0];
@@ -34,14 +39,14 @@ export default async function handler(req, res) {
     const when = field(body, 'when');
     const message = field(body, 'message');
     if (!name || !message || !EMAIL_PATTERN.test(email)) {
-        return res.status(400).send({ error: 'name, a valid email and a message are required' });
+        return send(400, { error: 'name, a valid email and a message are required' });
     }
 
     const apiKey = process.env.RESEND_API_KEY;
     const to = process.env.CONTACT_TO_EMAIL;
     if (!apiKey || !to) {
         console.error('contact: RESEND_API_KEY or CONTACT_TO_EMAIL is not set');
-        return res.status(500).send({ error: 'contact form is not configured' });
+        return send(500, { error: 'contact form is not configured' });
     }
 
     const details = [
@@ -68,11 +73,11 @@ export default async function handler(req, res) {
         });
         if (!response.ok) {
             console.error('contact: Resend responded', response.status, await response.text());
-            return res.status(502).send({ error: 'could not send the message' });
+            return send(502, { error: 'could not send the message' });
         }
-        return res.status(200).send({ ok: true });
+        return send(200, { ok: true });
     } catch (error) {
         console.error('contact: request to Resend failed', error);
-        return res.status(502).send({ error: 'could not send the message' });
+        return send(502, { error: 'could not send the message' });
     }
 }

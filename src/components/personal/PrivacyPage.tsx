@@ -1,10 +1,10 @@
-import * as React from 'react';
-import ConsentBanner, { openConsent } from './ConsentBanner';
-import { useNavState } from './PersonalSite';
+import ConsentBanner from './ConsentBanner';
 import SiteHead from './SiteHead';
+import InkDefs from './InkDefs';
+import { InkFooter, InkNav } from './InkParts';
 import { profile, Lang } from './profile';
 import { ui } from './ui';
-import styles from './personal.module.css';
+import styles from './ink.module.css';
 
 // Privacy policy for nuno-silva.com, in English and Portuguese.
 const content = {
@@ -91,26 +91,18 @@ const content = {
 export default function PrivacyPage({ lang }: { lang: Lang }) {
     const c = content[lang];
     const t = ui[lang];
-    const navClass = useNavState();
+    const other = lang === 'en' ? 'pt' : 'en';
     return (
-        <div className={styles.site}>
+        <div className={styles.page} data-paper="">
+            <InkDefs />
             <SiteHead lang={lang} title={`${c.title} · ${profile.name}`} description={c.title} path="privacy/" />
-            <header className={navClass}>
-                <a href={t.home} className={styles.logo} aria-label={profile.name}>
-                    nuno<span>·</span>silva
-                </a>
-                <nav className={styles.navLinks}>
-                    <a href={ui[lang === 'en' ? 'pt' : 'en'].privacyPath} className={styles.langSwitch} title={t.switchTitle}>
-                        {t.switchLabel}
-                    </a>
-                </nav>
-            </header>
+            <InkNav lang={lang} switchHref={ui[other].privacyPath} />
             <main className={styles.privacy}>
-                <a href={t.home} className={styles.privacyBack}>
+                <a href={t.home} className={styles.textLink}>
                     {c.back}
                 </a>
                 <h1>{c.title}</h1>
-                <p className={styles.privacyUpdated}>{c.updated}</p>
+                <p className={styles.smallCaps}>{c.updated}</p>
                 {c.sections.map((section) => (
                     <section key={section.heading}>
                         <h2>{section.heading}</h2>
@@ -119,10 +111,11 @@ export default function PrivacyPage({ lang }: { lang: Lang }) {
                         ))}
                     </section>
                 ))}
-                <button type="button" className={styles.footerButton} onClick={openConsent}>
+                <button type="button" className={`${styles.ghostInk} ${styles.needsJs}`} data-open-consent="">
                     {t.consent.manage}
                 </button>
             </main>
+            <InkFooter lang={lang} />
             <ConsentBanner lang={lang} />
         </div>
     );

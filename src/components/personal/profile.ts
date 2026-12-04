@@ -1,7 +1,13 @@
 // Conteúdo do site nuno-silva.com, em inglês (en) e português (pt).
 // Os textos traduzidos são objetos { en: '…', pt: '…' }; o resto é igual nas duas línguas.
 
+import mpga from '../../../content/mpga.json';
+
 export type Lang = 'en' | 'pt';
+
+// home: also listed on the home page's front page (the newest edition always leads there).
+export type Edition = { date: string; title: string; subtitle: string; teaser: string; minutes: number | null; url: string; home?: boolean };
+export const editions = mpga as Edition[];
 export type Text = Record<Lang, string>;
 
 export const tr = (text: Text, lang: Lang) => text[lang];
@@ -96,28 +102,45 @@ export const profile = {
             pt: 'Junto uma formação técnica (Mestrado em Informática, com especialização em Realidade Virtual e UX) a formação em teatro, que moldou a forma como falo em público, apresento e negoceio. E gosto muito de escrever: é assim que ligo os dados à emoção humana.'
         }
     ],
-    numbers: [
-        { value: '1996', label: { en: 'Building digital since', pt: 'A construir digital desde' } },
-        { value: '22', label: { en: 'Years running Wiz Interactive', pt: 'Anos à frente da Wiz Interactive' } },
-        { value: '100+', label: { en: 'Clients served', pt: 'Clientes' } },
-        // 70+ digital and 7 international awards (see Recognition). To confirm with Nuno.
-        { value: '75+', label: { en: 'National and international awards', pt: 'Prémios nacionais e internacionais' } },
-        { value: '2×', label: { en: 'Digital Agency of the Year', pt: 'Agência Digital do Ano' } }
-    ],
+    // Alphabetical order.
     clients: [
-        'RTP',
-        'Mateus Rosé',
         'Amnesty International',
-        'EY',
-        'Roche',
-        'Mosqueteiros',
-        'Roady',
+        'Audi',
+        'Banco Caixa Geral Angola',
+        'Banco de Portugal',
         'Castel',
-        'nBanks',
+        'Cutty Sark',
+        'EDP',
+        'Expo’98',
+        'EY',
+        'Frulact',
+        'Galp',
+        'Gazela',
+        'Grão Vasco',
+        'Grupo Mosqueteiros',
+        'IKEA',
+        'Intercontinental',
+        'Luanda Medical Center',
         'LUNES',
-        'TV Cabo',
+        'Mateus Rosé',
+        'nBanks',
+        'Optimus',
+        'P.S.P.',
+        'Porto Ferreira',
+        'Porto Offley',
         'Portugal Telecom',
-        'Expo’98'
+        'Público',
+        'Roady',
+        'Roche',
+        'RTP',
+        'Salutem',
+        'Samsung',
+        'Sandeman',
+        'Sogrape Vinhos',
+        'SONAE',
+        'TBWA',
+        'TV Cabo',
+        'VOQIN’'
     ],
     newsletter: {
         name: 'MPGA: Make People Great Again',
@@ -130,43 +153,8 @@ export const profile = {
             pt: 'Mais de 50 edições semanais desde novembro de 2025 · Escrita em português'
         },
         url: 'https://www.linkedin.com/newsletters/make-people-great-again-7392191024183296001/',
-        // MPGA titles a click on the hero's drops shows (in Portuguese in both languages), after the
-        // site's own phrases. Each must match an edition below, whose link appears under it.
-        heroTitles: ['Os homens não falam. Nem na reunião de segunda', 'Portugal é o oitavo melhor país para viver. E o último para trabalhar.', 'O preço de não pagar'],
-        // Editions shown on the site, newest first, with titles exactly as on LinkedIn. To add one,
-        // copy a block and change its fields.
-        issues: [
-            {
-                title: 'Os homens não falam. Nem na reunião de segunda',
-                date: '2026-10-27',
-                summary: 'Pessoas primeiro, na primeira pessoa.',
-                url: 'https://www.linkedin.com/pulse/os-homens-n%C3%A3o-falam-nem-na-reuni%C3%A3o-de-segunda-nuno-silva-zpvje'
-            },
-            {
-                title: 'Não tenho carro há seis anos. Não é virtude, é código postal.',
-                date: '2026-10-13',
-                summary: 'Lisboa vista na primeira pessoa.',
-                url: 'https://www.linkedin.com/pulse/n%C3%A3o-tenho-carro-h%C3%A1-seis-anos-%C3%A9-virtude-c%C3%B3digo-postal-nuno-silva-zmfpe'
-            },
-            {
-                title: 'Portugal é o oitavo melhor país para viver. E o último para trabalhar.',
-                date: '2026-09-01',
-                summary: 'Cultura de trabalho em Portugal.',
-                url: 'https://www.linkedin.com/pulse/portugal-%C3%A9-o-oitavo-melhor-pa%C3%ADs-para-viver-e-%C3%BAltimo-trabalhar-silva-mnwue'
-            },
-            {
-                title: 'Ninguém te ensinou a fazer o luto de uma profissão',
-                date: '2026-05-25',
-                summary: 'Carreira, mudança e o que a IA e o mercado fazem às pessoas.',
-                url: 'https://www.linkedin.com/pulse/ningu%C3%A9m-te-ensinou-fazer-o-luto-de-uma-profiss%C3%A3o-nuno-silva-xmmqe'
-            },
-            {
-                title: 'O preço de não pagar',
-                date: '2026-05-19',
-                summary: 'Preço e valor nos serviços criativos.',
-                url: 'https://www.linkedin.com/pulse/o-pre%C3%A7o-de-n%C3%A3o-pagar-nuno-silva-qwwxe'
-            }
-        ] as Issue[]
+        // Editions come from content/mpga.json (one line per edition, newest first).
+        issues: mpga.map((e) => ({ title: e.title, date: e.date, summary: e.subtitle, url: e.url })) as Issue[]
     },
     speaking: {
         intro: {
@@ -281,27 +269,6 @@ export const profile = {
             hue: 45
         }
     ] as Work[],
-    bring: [
-        {
-            title: { en: 'Client and stakeholder management', pt: 'Gestão de clientes e stakeholders' },
-            text: { en: 'From day-to-day delivery to C-level conversations.', pt: 'Da entrega do dia a dia às conversas com a administração.' }
-        },
-        {
-            title: { en: 'Digital strategy and transformation', pt: 'Estratégia e transformação digital' },
-            text: { en: 'From roadmap to execution.', pt: 'Do roadmap à execução.' }
-        },
-        {
-            title: { en: 'Operational leadership', pt: 'Liderança operacional' },
-            text: { en: 'P&L, team building, process.', pt: 'P&L, construção de equipas, processos.' }
-        },
-        {
-            title: { en: 'Technology that serves the business', pt: 'Tecnologia ao serviço do negócio' },
-            text: {
-                en: 'Analytics, martech and AI, chosen for ROI, not hype.',
-                pt: 'Analytics, martech e IA, escolhidos pelo retorno, não pela moda.'
-            }
-        }
-    ],
     experience: [
         {
             role: { en: 'Engagement Manager', pt: 'Engagement Manager' },

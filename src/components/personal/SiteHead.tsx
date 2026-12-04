@@ -7,9 +7,10 @@ const ORIGIN = `https://${profile.domain}`;
 // Shared <head> for the personal site: title, description, share previews, language
 // alternates, icons and fonts. `path` is the page path after the language prefix,
 // e.g. '' for the home page or 'privacy/'.
-export default function SiteHead({ lang, title, description, path }: { lang: Lang; title: string; description: string; path: string }) {
-    const url = (l: Lang) => `${ORIGIN}${ui[l].home}${path}`;
-    const image = `${ORIGIN}/og-image${lang === 'pt' ? '-pt' : ''}.png`;
+// A page whose path differs between languages (/about/ and /pt/sobre/) passes one per language.
+export default function SiteHead({ lang, title, description, path }: { lang: Lang; title: string; description: string; path: string | Record<Lang, string> }) {
+    const url = (l: Lang) => `${ORIGIN}${ui[l].home}${typeof path === 'string' ? path : path[l]}`;
+    const image = `${ORIGIN}/og-image${lang === 'pt' ? '-pt' : ''}.jpg`;
     const person = {
         '@context': 'https://schema.org',
         '@type': 'Person',
@@ -25,7 +26,7 @@ export default function SiteHead({ lang, title, description, path }: { lang: Lan
             <title>{title}</title>
             <meta name="description" content={description} />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
-            <meta name="theme-color" content="#07070a" />
+            <meta name="theme-color" content="#F3EEE4" />
             <link rel="canonical" href={url(lang)} />
             <link rel="alternate" hrefLang="en" href={url('en')} />
             <link rel="alternate" hrefLang="pt" href={url('pt')} />
@@ -47,7 +48,7 @@ export default function SiteHead({ lang, title, description, path }: { lang: Lan
             <link rel="icon" href="/favicon-nuno.svg" type="image/svg+xml" />
             <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
             <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-            <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+            <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
             <link rel="preload" href="/fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
             {path === '' && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />}
         </Head>

@@ -23,6 +23,20 @@ window.addEventListener('load', function () {
 });
 `;
 
+// Motion is opt-in: only with JavaScript, IntersectionObserver and no reduced-motion preference.
+// .js tells the CSS that the script (public/ink.js) will run. If it never starts, .motion comes
+// off again so nothing stays hidden.
+const MOTION = `
+try {
+    var d = document.documentElement;
+    d.classList.add('js');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('motion');
+        setTimeout(function () { if (!window.__inkMotion) d.classList.remove('motion'); }, 4000);
+    }
+} catch (e) {}
+`;
+
 type Props = DocumentInitialProps & { lang: string };
 
 export default class MyDocument extends Document<Props> {
@@ -37,6 +51,9 @@ export default class MyDocument extends Document<Props> {
         return (
             <Html lang={this.props.lang}>
                 <Head>
+                    <script dangerouslySetInnerHTML={{ __html: MOTION }} />
+                    {/* The site's only script: motion and the few interactive parts. The pages ship no React. */}
+                    <script src="/ink.js" defer />
                     <script dangerouslySetInnerHTML={{ __html: GA_SETUP }} />
                 </Head>
                 <body>
