@@ -98,7 +98,10 @@ function Hero({ lang }: { lang: Lang }) {
 // MPGA as a newspaper front page: the latest edition leads, the four before it form the index.
 function FrontPage({ lang }: { lang: Lang }) {
     const t = homeText[lang];
-    const [latest, ...earlier] = editions;
+    // The newest edition leads; the index below it shows the editions marked "home" in
+    // content/mpga.json. /writing lists them all.
+    const [latest, ...rest] = editions;
+    const earlier = rest.filter((edition) => edition.home);
     if (!latest) return null;
     return (
         <section id="writing" className={styles.front} aria-labelledby="mpga-title">

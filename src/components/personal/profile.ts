@@ -5,7 +5,8 @@ import mpga from '../../../content/mpga.json';
 
 export type Lang = 'en' | 'pt';
 
-export type Edition = { date: string; title: string; subtitle: string; teaser: string; minutes: number | null; url: string };
+// home: also listed on the home page's front page (the newest edition always leads there).
+export type Edition = { date: string; title: string; subtitle: string; teaser: string; minutes: number | null; url: string; home?: boolean };
 export const editions = mpga as Edition[];
 export type Text = Record<Lang, string>;
 
