@@ -138,7 +138,16 @@ export const profile = {
         'Frulact',
         'Banco de Portugal',
         'Samsung',
-        'Salutem'
+        'Salutem',
+        'EY',
+        'Roche',
+        'Roady',
+        'Castel',
+        'nBanks',
+        'LUNES',
+        'TV Cabo',
+        'Portugal Telecom',
+        'Expo’98'
     ],
     newsletter: {
         name: 'MPGA: Make People Great Again',
