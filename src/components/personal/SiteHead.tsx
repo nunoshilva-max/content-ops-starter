@@ -10,7 +10,7 @@ const ORIGIN = `https://${profile.domain}`;
 // A page whose path differs between languages (/about/ and /pt/sobre/) passes one per language.
 export default function SiteHead({ lang, title, description, path }: { lang: Lang; title: string; description: string; path: string | Record<Lang, string> }) {
     const url = (l: Lang) => `${ORIGIN}${ui[l].home}${typeof path === 'string' ? path : path[l]}`;
-    const image = `${ORIGIN}/og-image${lang === 'pt' ? '-pt' : ''}.png`;
+    const image = `${ORIGIN}/og-image${lang === 'pt' ? '-pt' : ''}.jpg`;
     const person = {
         '@context': 'https://schema.org',
         '@type': 'Person',

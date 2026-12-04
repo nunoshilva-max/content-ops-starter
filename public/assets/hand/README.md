@@ -33,11 +33,10 @@ masks, so each takes the colour of the text around it (`HandMarks.tsx`).
 | `underline-2.svg`  | Long underline                        | Source of the strike                   |
 | `strike-on-dark.svg` | `underline-2` filled #E0604C        | Strikes out the machine's draft        |
 | `circle.svg`       | Loose ring                            | Around "Latest edition"                |
-
-Still missing: **the signature** ("Nuno"), set in Caveat until a real one arrives
-(`signature.svg`, traced the same way).
+| `signature.svg`    | "Nuno", Nuno's own pen (photo, traced) | After the About text and "Who I am"    |
 
 ## 3. Share image
 
-Still missing: an Open Graph image in the ink style (1200 × 630 px), e.g. the 1996 engraving
-on the right half with the name set in the site's type on the left.
+`/og-image.jpg` (EN) and `/og-image-pt.jpg` (PT), 1200 × 630: the 1996 engraving, the thesis
+in the site's type and the signature. Made from the files in this folder; to change it, swap the
+engraving or the text and export again at the same size.

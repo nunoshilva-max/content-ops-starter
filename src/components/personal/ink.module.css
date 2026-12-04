@@ -771,14 +771,12 @@
 }
 
 /* Pen marks (traced strokes used as masks) and the signature are written in, left to right. */
-:global(.motion) .handMark[data-draw],
-:global(.motion) .signature[data-draw] {
+:global(.motion) .handMark[data-draw] {
     clip-path: inset(-40% 100% -40% 0);
     transition: clip-path 750ms cubic-bezier(0.5, 0.1, 0.4, 1) 300ms;
 }
 
-:global(.motion) .handMark[data-draw]:global(.is-in),
-:global(.motion) .signature[data-draw]:global(.is-in) {
+:global(.motion) .handMark[data-draw]:global(.is-in) {
     clip-path: inset(-40% -10% -40% 0);
 }
 
@@ -1584,9 +1582,10 @@
 }
 
 .signature {
-    font-family: var(--hand);
-    font-size: 44px;
-    line-height: 1;
+    display: block;
+    width: 118px;
+    aspect-ratio: 1903 / 1033;
+    margin: 4px 0;
     color: var(--ink);
     transform: rotate(-4deg);
     transform-origin: left;

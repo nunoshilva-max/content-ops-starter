@@ -41,11 +41,7 @@ export function HandNote({ lang, text }: { lang: Lang; text: string }) {
     );
 }
 
-// PLACEHOLDER: assinatura do Nuno. Set in Caveat until a real signature is scanned.
+// Nuno's signature, traced from his pen. Written in, like the other marks.
 export function Signature() {
-    return (
-        <p className={styles.signature} aria-hidden="true" data-draw="">
-            Nuno
-        </p>
-    );
+    return <Mark name="signature" className={styles.signature} draw />;
 }
