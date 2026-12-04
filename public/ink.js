@@ -4,6 +4,7 @@
    - Motion (only when <html> has .motion, set by the inline script in _document.tsx):
      [data-reveal] engravings are brushed in and [data-draw] lines and pen marks drawn, once,
      the first time they are on screen; the prologue's last drop falls into the hero.
+   - The menu bar that comes back when the reader scrolls up.
    - The pen nib and its ink (nib.js, loaded from here with a mouse).
    - The machine's draft toggle, the consent banner, the contact form, the YouTube films,
      and old one-page anchors (/#work) sent on to the CV page. */
@@ -79,6 +80,34 @@
         };
         addEventListener('scroll', check, { passive: true });
         check();
+    }
+
+    /* The menu bar: in place at the top, out of the way while the reader scrolls down, back
+       (with a way to the top) as soon as they scroll up. */
+    var bar = $('[data-navbar]');
+    if (bar) {
+        var lastY = scrollY, queued = false;
+        var place = function () {
+            queued = false;
+            var y = scrollY, state = bar.getAttribute('data-state');
+            if (y <= bar.offsetHeight) state = 'top';
+            else if (y > lastY + 6) state = 'down';
+            else if (y < lastY - 6) state = 'up';
+            else if (state === 'top' || !state) state = 'down';
+            if (Math.abs(y - lastY) > 6 || state === 'top') lastY = y;
+            bar.setAttribute('data-state', state);
+        };
+        place();
+        addEventListener('scroll', function () {
+            if (!queued) { queued = true; requestAnimationFrame(place); }
+        }, { passive: true });
+        $$('a[href="#top"]', bar).forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' });
+                link.blur();
+            });
+        });
     }
 
     /* The pen nib (nib.js): only with a mouse, only when motion is welcome, after the page. */

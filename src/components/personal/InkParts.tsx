@@ -34,20 +34,28 @@ export function Rule({ variant = 0, className }: { variant?: number; className?:
 export function InkNav({ lang, switchHref }: { lang: Lang; switchHref: string }) {
     const t = homeText[lang];
     const other = otherLang(lang);
+    // With JS the bar follows the reader: it steps aside while they scroll down and comes back,
+    // with a way to the top, as soon as they scroll up (ink.js sets data-state).
     return (
-        <header className={styles.nav}>
-            <a href={ui[lang].home} className={styles.logo} aria-label={t.nav.home}>
-                Nuno Silva
-            </a>
-            <nav className={styles.navLinks} aria-label={lang === 'pt' ? 'Principal' : 'Main'}>
-                <a href={t.writingPath}>{t.nav.writing}</a>
-                <a href={t.aboutPath}>{t.nav.about}</a>
-                <a href={`${t.aboutPath}#contact`}>{t.nav.talk}</a>
-                <a href={switchHref} hrefLang={other} lang={other} title={ui[lang].switchTitle} className={styles.langSwitch}>
-                    {ui[lang].switchLabel}
+        <div className={styles.navBar} data-navbar="">
+            <header className={styles.nav}>
+                <a href={ui[lang].home} className={styles.logo} aria-label={t.nav.home}>
+                    Nuno Silva
                 </a>
-            </nav>
-        </header>
+                <nav className={styles.navLinks} aria-label={lang === 'pt' ? 'Principal' : 'Main'}>
+                    <a href={t.writingPath}>{t.nav.writing}</a>
+                    <a href={t.aboutPath}>{t.nav.about}</a>
+                    <a href={`${t.aboutPath}#contact`}>{t.nav.talk}</a>
+                    <a href={switchHref} hrefLang={other} lang={other} title={ui[lang].switchTitle} className={styles.langSwitch}>
+                        {ui[lang].switchLabel}
+                    </a>
+                    <a href="#top" className={styles.toTop} title={ui[lang].toTop}>
+                        <span aria-hidden="true">↑</span>
+                        <span className={styles.srOnly}>{ui[lang].toTop}</span>
+                    </a>
+                </nav>
+            </header>
+        </div>
     );
 }
 

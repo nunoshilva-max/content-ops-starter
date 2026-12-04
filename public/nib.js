@@ -2,21 +2,22 @@
    when motion is welcome; nothing on the page depends on it.
 
    - The pointer is a pen nib. Moving it scratches a faint line across the sheet that dries away.
-   - Rest it in one place for three seconds and the nib starts to bleed: the ink soaks into the
+   - Rest it in one place for two seconds and the nib starts to bleed: the ink soaks into the
      cotton, runs along its fibres and leaves a brown tide where the water got ahead of the dye.
-     It stops when the nib moves on or runs dry. The stain stays.
+     It stops when the nib moves on or runs dry.
    - Pass through a stain while it is still wet and the nib picks the ink up: for a while it
-     writes for real, until it is dry again. Those lines stay too.
-   Nothing is kept: every visit starts on a clean sheet. */
+     writes for real, until it is dry again.
+   Stains and written lines fade away ten seconds after they were made: the sheet clears itself. */
 (function () {
     'use strict';
     var doc = document, root = doc.documentElement;
     var page = doc.querySelector('[data-paper]');
     if (!page || !window.requestAnimationFrame || !window.Float32Array) return;
 
-    var DWELL = 3000, STILL = 5; // ms at rest before the ink comes; px of tremor allowed
+    var DWELL = 2000, STILL = 5; // ms at rest before the ink comes; px of tremor allowed
     var CELL = 2, G = 200; // a stain is simulated on a 200 x 200 grid of 2px cells
-    var MAX_STAINS = 14, LIFE = 1400; // stains per visit; ms a scratch takes to dry away
+    var MAX_STAINS = 14, LIFE = 1400; // stains at once; ms a scratch takes to dry away
+    var HOLD = 10000, FADE = 3000; // ms a stain or a written line stays, then takes to fade
     var INK = [27, 26, 23], TIDE = [112, 84, 60];
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     var AVOID = '[data-dark], form, [data-consent], iframe, button, input, textarea, select';
@@ -63,8 +64,14 @@
         }
         return tiles[key];
     };
+    var lines = [], wiped = false;
     var write = function (a, b, width, alpha) {
-        var r = width + 3;
+        var line = { a: a, b: b, width: width, alpha: alpha, t: performance.now() };
+        lines.push(line);
+        ink(line, 1);
+    };
+    var ink = function (line, fade) {
+        var a = line.a, b = line.b, width = line.width, alpha = line.alpha * fade, r = width + 3;
         for (var tx = Math.floor((Math.min(a.x, b.x) - r) / TILE); tx <= Math.floor((Math.max(a.x, b.x) + r) / TILE); tx++) {
             for (var ty = Math.floor((Math.min(a.y, b.y) - r) / TILE); ty <= Math.floor((Math.max(a.y, b.y) + r) / TILE); ty++) {
                 if (ty < 0) continue;
@@ -147,6 +154,19 @@
         sheet.appendChild(c);
         this.ctx = c.getContext('2d');
         this.img = this.ctx.createImageData(G, G);
+        // Ten seconds on, the stain lets go of the sheet and fades.
+        var st = this;
+        setTimeout(function () {
+            st.feeding = false;
+            c.style.transition = 'opacity ' + FADE + 'ms ease-in';
+            c.style.opacity = '0';
+            setTimeout(function () {
+                c.remove();
+                stains.splice(stains.indexOf(st), 1);
+                if (live.indexOf(st) !== -1) live.splice(live.indexOf(st), 1);
+                if (rest === st) rest = null;
+            }, FADE);
+        }, HOLD);
     };
     Stain.prototype.step = function () {
         var w = this.w, p = this.p, q = this.q, dw = this.dw, dp = this.dp, k = this.k, b = this.box;
@@ -240,6 +260,19 @@
             st.draw();
             if (going) busy = true;
             else { live.splice(n, 1); st.w = st.p = st.q = st.dw = st.dp = st.k = null; }
+        }
+        // Written lines fade after HOLD: the tiles are redrawn from the lines still there.
+        if (lines.length || wiped) {
+            while (lines.length && now - lines[0].t > HOLD + FADE) { lines.shift(); wiped = true; }
+            if (lines.length) busy = true;
+            if (wiped || (lines.length && now - lines[0].t > HOLD)) {
+                for (var key in tiles) {
+                    tiles[key].setTransform(1, 0, 0, 1, 0, 0);
+                    tiles[key].clearRect(0, 0, TILE * dpr, TILE * dpr);
+                }
+                for (var l = 0; l < lines.length; l++) ink(lines[l], Math.min(1, 1 - (now - lines[l].t - HOLD) / FADE));
+                wiped = false;
+            }
         }
         while (points.length && now - points[0].t > LIFE) points.shift();
         tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
