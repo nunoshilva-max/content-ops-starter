@@ -3,6 +3,7 @@ import ConsentBanner from './ConsentBanner';
 import InkDefs from './InkDefs';
 import SiteHead from './SiteHead';
 import { EditionIndex, formatDate, InkFooter, InkNav, LatestStrip, Rule } from './InkParts';
+import { HandArrow, HandCircle, HandUnderline, Signature } from './HandMarks';
 import { prologueArt } from './PrologueArt';
 import { editions, profile, tr, Lang } from './profile';
 import { homeText } from './homeText';
@@ -57,11 +58,11 @@ function Hero({ lang }: { lang: Lang }) {
                     <p className={styles.draftText}>
                         <span>{t.draft.text}</span>
                         <svg className={styles.strike} viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
-                            <path d="M4 13 C120 9 260 12 380 8 S540 11 596 7" pathLength={1} />
+                            <path d="M4 13 C120 9 260 12 380 8 S540 11 596 7" pathLength={1} filter="url(#rough)" />
                         </svg>
                     </p>
                     <p className={styles.draftNote}>
-                        {t.draft.note} <span aria-hidden="true">↓</span>
+                        {t.draft.note} <HandArrow />
                     </p>
                 </div>
                 <h1 id="thesis" className={styles.thesis}>
@@ -104,7 +105,11 @@ function FrontPage({ lang }: { lang: Lang }) {
             <div className={styles.frontGrid}>
                 <article className={styles.lead}>
                     <p className={styles.smallCaps}>
-                        {t.latestEdition} · <time dateTime={latest.date}>{formatDate(latest.date, lang)}</time>
+                        <span className={styles.circled}>
+                            {t.latestEdition}
+                            <HandCircle />
+                        </span>{' '}
+                        · <time dateTime={latest.date}>{formatDate(latest.date, lang)}</time>
                         {latest.minutes ? ` · ${t.minutes(latest.minutes)}` : ''}
                     </p>
                     <h3 className={styles.leadTitle} lang="pt">
@@ -166,7 +171,8 @@ function Who({ lang }: { lang: Lang }) {
                     decoding="async"
                     alt={lang === 'pt' ? 'Retrato de Nuno Silva' : 'Portrait of Nuno Silva'}
                 />
-            </figure>
+                <span className={styles.halftone} aria-hidden="true" />
+                </figure>
             <div className={styles.whoText}>
                 <h2 id="who-title" className={styles.smallCaps}>
                     {t.whoTitle}
@@ -174,6 +180,7 @@ function Who({ lang }: { lang: Lang }) {
                 <p>
                     {tr(profile.about[0], lang)} {about}
                 </p>
+                <Signature />
                 <a href={t.aboutPath} className={styles.textLink}>
                     {t.fullStory} <span aria-hidden="true">→</span>
                 </a>
@@ -188,7 +195,10 @@ function Contact({ lang }: { lang: Lang }) {
         <section className={styles.contact} aria-labelledby="talk-title">
             <h2 id="talk-title" className={styles.contactTitle}>
                 {t.contactTitle[0]}
-                <em>{t.contactTitle[1]}</em>
+                <em className={styles.underlined}>
+                    {t.contactTitle[1]}
+                    <HandUnderline />
+                </em>
             </h2>
             <p>{t.contactText}</p>
             <a href={`${t.aboutPath}#contact`} className={styles.primaryInk}>

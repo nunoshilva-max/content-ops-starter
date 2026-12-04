@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { Lang } from './profile';
 import { ui } from './ui';
-import styles from './personal.module.css';
+import styles from './ink.module.css';
 
 // Asks for consent before Google Analytics may use cookies. The Google tag itself is loaded in
 // _document with analytics_storage denied by default; this banner records the visitor's choice

@@ -23,7 +23,7 @@ module.exports = {
                 primary: themeStyle.primary
             },
             fontFamily: {
-                sans: ['Inter Tight', 'sans-serif'],
+                sans: ['Newsreader', 'Georgia', 'serif'],
                 serif: ['Roboto Slab', 'serif']
             },
             gridTemplateColumns: {

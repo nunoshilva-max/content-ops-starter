@@ -8,10 +8,7 @@ export const ui = {
         switchLabel: 'PT',
         switchTitle: 'Ver em português',
         nav: { about: 'About', writing: 'Writing', speaking: 'Speaking', work: 'Work', talk: 'Let’s talk', talkCursor: 'Say hi' },
-        hint: 'Click the drop.',
         readMpga: 'Read MPGA',
-        // The first phrases a click on the drops shows; MPGA titles follow (see profile.newsletter.heroTitles).
-        heroPhrases: ['There is no wave separated from the ocean.', 'Technology in service of people, not the other way around.'],
         readEdition: 'Read',
         clients: 'Selected clients',
         sections: {
@@ -77,9 +74,7 @@ export const ui = {
         switchLabel: 'EN',
         switchTitle: 'View in English',
         nav: { about: 'Sobre', writing: 'Escrita', speaking: 'Palestras', work: 'Trabalho', talk: 'Vamos falar', talkCursor: 'Olá' },
-        hint: 'Clica na gota.',
         readMpga: 'Ler a MPGA',
-        heroPhrases: ['Não há onda separada do oceano.', 'A tecnologia ao serviço das pessoas, e não o contrário.'],
         readEdition: 'Ler',
         clients: 'Alguns clientes',
         sections: {

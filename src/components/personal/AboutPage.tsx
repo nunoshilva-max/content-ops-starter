@@ -3,6 +3,7 @@ import ConsentBanner from './ConsentBanner';
 import ContactForm from './ContactForm';
 import InkDefs from './InkDefs';
 import SiteHead from './SiteHead';
+import { HandUnderline, Signature } from './HandMarks';
 import { EditionIndex, InkFooter, InkNav, LatestStrip, Rule } from './InkParts';
 import { editions, profile, tr, Lang, Experience, Work } from './profile';
 import { homeText } from './homeText';
@@ -151,13 +152,15 @@ export default function AboutPage({ lang }: { lang: Lang }) {
                                 decoding="async"
                                 alt={a.portrait}
                             />
-                        </figure>
+                            <span className={styles.halftone} aria-hidden="true" />
+                </figure>
                         <div className={styles.prose}>
                             {profile.about.map((paragraph) => (
                                 <p key={paragraph.en.slice(0, 24)}>{tr(paragraph, lang)}</p>
                             ))}
                             <p>{a.numbers}</p>
                             <p>{a.bring}</p>
+                            <Signature />
                         </div>
                     </div>
                 </Section>
@@ -324,7 +327,10 @@ export default function AboutPage({ lang }: { lang: Lang }) {
                     <Rule variant={1} />
                     <h2 id="contact-title" className={styles.contactTitle}>
                         {h.contactTitle[0]}
-                        <em>{h.contactTitle[1]}</em>
+                        <em className={styles.underlined}>
+                            {h.contactTitle[1]}
+                            <HandUnderline />
+                        </em>
                     </h2>
                     <ContactForm lang={lang} styles={styles} />
                 </section>

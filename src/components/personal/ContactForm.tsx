@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { profile, tr, Lang } from './profile';
 import { ui } from './ui';
-import defaultStyles from './personal.module.css';
+import defaultStyles from './ink.module.css';
 
 // Posts to /api/contact, which emails the message through Resend. The chosen topic sets the email subject.
 

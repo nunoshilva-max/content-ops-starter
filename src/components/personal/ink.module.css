@@ -655,8 +655,9 @@
     }
 }
 
-/* Duotone, ink on paper: grey photo multiplied onto the paper colour. */
+/* Portrait in duotone, ink on paper (filter in InkDefs), under a light halftone screen. */
 .portrait {
+    position: relative;
     width: 160px;
     margin: 0;
     background: var(--paper);
@@ -672,8 +673,11 @@
     display: block;
     width: 100%;
     height: auto;
-    filter: grayscale(1) contrast(1.15) brightness(1.04);
-    mix-blend-mode: multiply;
+    filter: url(#duotone) contrast(1.1);
+}
+
+.portrait .halftone {
+    opacity: 0.18;
 }
 
 .whoText {
@@ -844,12 +848,6 @@
         gap: 56px;
         align-items: start;
     }
-}
-
-/* Duotone portrait, ink on paper (filter defined in InkDefs). */
-.portrait img {
-    filter: url(#duotone) contrast(1.08);
-    mix-blend-mode: normal;
 }
 
 /* Work */
@@ -1424,4 +1422,208 @@
     text-decoration: underline;
     text-underline-offset: 5px;
     cursor: pointer;
+}
+
+/* Hand-drawn marks (placeholders for Nuno's own strokes; see HandMarks.tsx). */
+.underlined,
+.circled {
+    position: relative;
+    display: inline-block;
+}
+
+.circled {
+    margin-right: 0.35em;
+}
+
+.handUnderline {
+    position: absolute;
+    left: -2%;
+    bottom: -0.04em;
+    width: 104%;
+    height: 0.16em;
+    overflow: visible;
+}
+
+.handUnderline path,
+.handCircle path,
+.handArrow path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.handCircle {
+    position: absolute;
+    left: -14%;
+    top: -45%;
+    width: 128%;
+    height: 190%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.handCircle path {
+    stroke-width: 1.6;
+}
+
+.handArrow {
+    display: inline-block;
+    width: 0.7em;
+    height: 1em;
+    vertical-align: -0.35em;
+    overflow: visible;
+}
+
+.handArrow path {
+    stroke: var(--accent-on-dark);
+    stroke-width: 2;
+}
+
+.signature {
+    font-family: var(--hand);
+    font-size: 44px;
+    line-height: 1;
+    color: var(--ink);
+    transform: rotate(-4deg);
+    transform-origin: left;
+}
+
+/* Links that read as text: a hand-drawn pen line instead of a straight underline. */
+.textLink {
+    width: fit-content;
+    text-decoration: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='8' preserveAspectRatio='none' viewBox='0 0 300 8'%3E%3Cpath d='M2 5.2C60 3.9 130 5.6 200 4.4S270 4.9 298 3.6' fill='none' stroke='%23a99e8a' stroke-width='1.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 calc(100% - 4px) / 100% 8px no-repeat;
+}
+
+.textLink:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='8' preserveAspectRatio='none' viewBox='0 0 300 8'%3E%3Cpath d='M2 5.2C60 3.9 130 5.6 200 4.4S270 4.9 298 3.6' fill='none' stroke='%231b1a17' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+/* Form fields: a hand-drawn rule instead of a straight bottom border. */
+.field input,
+.field textarea {
+    border-bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='8' preserveAspectRatio='none' viewBox='0 0 600 8'%3E%3Cpath d='M2 4.6C120 3.6 240 5.4 360 4.3S520 3.8 598 4.9' fill='none' stroke='%23a99e8a' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100% / 100% 8px no-repeat;
+}
+
+.field input:focus,
+.field textarea:focus {
+    box-shadow: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='8' preserveAspectRatio='none' viewBox='0 0 600 8'%3E%3Cpath d='M2 4.6C120 3.6 240 5.4 360 4.3S520 3.8 598 4.9' fill='none' stroke='%23b23a2b' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+/* Outlined buttons: a frame drawn by hand instead of a ruled border. */
+.ghost,
+.ghostInk {
+    border: 0;
+    background: var(--frame) 0 0 / 100% 100% no-repeat;
+}
+
+.ghost {
+    --frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M2 3 L198 2 M197 1 L198 48 M199 47 L3 48 M2 49 L3 2' fill='none' stroke='%238e8679' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.ghost:hover {
+    --frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M2 3 L198 2 M197 1 L198 48 M199 47 L3 48 M2 49 L3 2' fill='none' stroke='%23f3eee4' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.ghostInk {
+    --frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M2 3 L198 2 M197 1 L198 48 M199 47 L3 48 M2 49 L3 2' fill='none' stroke='%231b1a17' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* Privacy page */
+.privacy {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 72px) var(--gutter) clamp(64px, 10vw, 112px);
+}
+
+.privacy h1 {
+    margin: 12px 0 8px;
+    font-family: var(--display);
+    font-size: clamp(44px, 7vw, 84px);
+    line-height: 1;
+}
+
+.privacy h2 {
+    margin: 40px 0 10px;
+    font-family: var(--display);
+    font-size: 32px;
+    line-height: 1.1;
+}
+
+.privacy section p + p {
+    margin-top: 0.8em;
+}
+
+.privacy .ghostInk {
+    margin-top: 40px;
+}
+
+/* Consent banner: a slip of paper pinned to the corner. */
+.consent {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    max-width: 440px;
+    padding: 20px 22px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 17px;
+    line-height: 1.5;
+    /* A frame drawn by hand around the slip, over the paper. */
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M1.5 2.5 L198.5 1.5 M198 1 L198.6 98.5 M199 98 L1.6 98.6 M1 99 L2 2' fill='none' stroke='%231b1a17' stroke-width='1.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
+        var(--paper);
+}
+
+.consent a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.consentActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 14px;
+}
+
+.consentAccept,
+.consentDecline {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.consentAccept {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.consentAccept:hover {
+    background: #000;
+}
+
+.consentDecline {
+    background: none;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
