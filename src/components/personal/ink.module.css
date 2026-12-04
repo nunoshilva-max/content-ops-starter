@@ -11,7 +11,6 @@
     --accent-on-dark: #e0604c; /* 4.9:1 on ink */
     --text: 'Newsreader', Georgia, serif;
     --display: 'Instrument Serif', Georgia, serif;
-    --hand: 'Caveat', 'Bradley Hand', cursive;
     --ease: cubic-bezier(0.2, 0.9, 0.2, 1);
     --gutter: clamp(16px, 5vw, 56px);
     --wide: 1180px;
@@ -781,6 +780,23 @@
 :global(.motion) .frameArt[data-reveal]:global(.is-in) img {
     -webkit-mask-position: 0 0;
     mask-position: 0 0;
+}
+
+/* The first frame is on screen when the page opens: it is brushed in by CSS alone, straight
+   away, so it does not wait for the script (and the page's largest paint is not delayed). */
+:global(.motion) .frame1 .frameArt[data-reveal] img {
+    animation: brushIn 800ms cubic-bezier(0.45, 0.05, 0.3, 1) 100ms both;
+}
+
+@keyframes brushIn {
+    from {
+        -webkit-mask-position: 100% 0;
+        mask-position: 100% 0;
+    }
+    to {
+        -webkit-mask-position: 0 0;
+        mask-position: 0 0;
+    }
 }
 
 /* Rules and the wave draw themselves along their path. */
@@ -1674,6 +1690,13 @@
 .field textarea:focus {
     box-shadow: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='8' preserveAspectRatio='none' viewBox='0 0 600 8'%3E%3Cpath d='M2 4.6C120 3.6 240 5.4 360 4.3S520 3.8 598 4.9' fill='none' stroke='%23b23a2b' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+/* Keyboard focus on a field also gets the site's focus ring, not only a red line. */
+.field input:focus-visible,
+.field textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
 
 /* Outlined buttons: a frame drawn by hand instead of a ruled border. */

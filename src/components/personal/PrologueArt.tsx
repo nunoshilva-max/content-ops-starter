@@ -7,14 +7,17 @@ const FRAMES = ['frame-1996', 'frame-1998', 'frame-screens', 'frame-drop'];
 function engraving(name: string, eager: boolean) {
     return function Engraving({ label }: { label: string }) {
         const base = `/assets/hand/${name}`;
-        const sizes = name === 'frame-screens' ? '(min-width: 720px) 760px, 100vw' : name === 'frame-drop' ? '360px' : '(min-width: 720px) 50vw, 100vw';
+        // Frames fill the column on phones, half the page (at most 560px) from 720px up.
+        const sizes =
+            name === 'frame-screens' ? '(min-width: 800px) 760px, calc(100vw - 32px)' : name === 'frame-drop' ? '(min-width: 400px) 360px, calc(100vw - 32px)' : '(min-width: 720px) min(45vw, 560px), calc(100vw - 32px)';
+        const set = (ext: string) => [480, 720, 960, 1200].map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
         return (
             <picture>
-                <source type="image/avif" srcSet={`${base}-720.avif 720w, ${base}-1200.avif 1200w`} sizes={sizes} />
+                <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
                 <img
                     className="engraving"
                     src={`${base}-720.webp`}
-                    srcSet={`${base}-720.webp 720w, ${base}-1200.webp 1200w`}
+                    srcSet={set('webp')}
                     sizes={sizes}
                     width={1200}
                     height={900}
