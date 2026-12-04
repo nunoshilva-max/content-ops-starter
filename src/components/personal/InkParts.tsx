@@ -26,7 +26,7 @@ const RULES = [
 // A separator drawn by hand: a wavy SVG path roughened by #rough-line (see InkDefs), never a border.
 export function Rule({ variant = 0, className }: { variant?: number; className?: string }) {
     return (
-        <svg className={`${styles.rule} ${className || ''}`} viewBox="0 0 1200 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <svg className={`${styles.rule} ${className || ''}`} viewBox="0 0 1200 10" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-draw="">
             <path d={RULES[variant % RULES.length]} pathLength={1} filter="url(#rough-line)" />
         </svg>
     );

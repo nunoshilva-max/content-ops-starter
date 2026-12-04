@@ -23,6 +23,18 @@ window.addEventListener('load', function () {
 });
 `;
 
+// Motion is opt-in: only with JavaScript, IntersectionObserver and no reduced-motion preference.
+// If the page script never starts, the class comes off again so nothing stays hidden.
+const MOTION = `
+try {
+    var d = document.documentElement;
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('motion');
+        setTimeout(function () { if (!window.__inkMotion) d.classList.remove('motion'); }, 4000);
+    }
+} catch (e) {}
+`;
+
 type Props = DocumentInitialProps & { lang: string };
 
 export default class MyDocument extends Document<Props> {
@@ -37,6 +49,7 @@ export default class MyDocument extends Document<Props> {
         return (
             <Html lang={this.props.lang}>
                 <Head>
+                    <script dangerouslySetInnerHTML={{ __html: MOTION }} />
                     <script dangerouslySetInnerHTML={{ __html: GA_SETUP }} />
                 </Head>
                 <body>
