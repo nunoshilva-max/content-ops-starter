@@ -11,7 +11,7 @@ becomes the site's ink (#1B1A17) and the red becomes exactly #B23A2B.
 | Files                          | Scene                                               |
 |--------------------------------|-----------------------------------------------------|
 | `frame-1996-{720,1200}.{avif,webp}`    | CRT monitor, CD-ROM, modem (red: its sound)  |
-| `frame-1998-{720,1200}.{avif,webp}`    | Expo'98 kiosk, a first touch (red: the touch) |
+| `frame-1998-{720,1200}.{avif,webp}`    | Expo'98 kiosk, a first touch (red: the touch); the generator's Expo'98-like emblem on the kiosk was retouched out |
 | `frame-screens-{720,1200}.{avif,webp}` | Screens multiplying (red: one phone)          |
 | `frame-drop-{720,1200}.{avif,webp}`    | A drop of ink about to fall                   |
 
