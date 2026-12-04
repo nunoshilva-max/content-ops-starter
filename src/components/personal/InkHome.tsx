@@ -58,7 +58,7 @@ function Hero({ lang }: { lang: Lang }) {
     const tagline = tr(profile.tagline, lang);
     const [lead, ...rest] = tagline.split(', ');
     return (
-        <section id="hero" className={styles.hero} aria-labelledby="thesis">
+        <section id="hero" className={styles.hero} aria-labelledby="thesis" data-dark="">
             <svg id="ink-splash" className={styles.splash} aria-hidden="true" focusable="false">
                 <g filter="url(#goo)">
                     {[0, 1, 2, 3, 4].map((i) => (
@@ -226,7 +226,7 @@ export default function InkHome({ lang }: { lang: Lang }) {
     const other = lang === 'en' ? 'pt' : 'en';
     return (
         // data-moved: old one-page anchors (/#work) are sent on to the CV page by public/ink.js.
-        <div className={styles.page} data-moved={homeText[lang].aboutPath}>
+        <div className={styles.page} data-paper="" data-moved={homeText[lang].aboutPath}>
             <InkDefs />
             <SiteHead
                 lang={lang}

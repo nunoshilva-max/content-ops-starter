@@ -93,7 +93,7 @@ export default function PrivacyPage({ lang }: { lang: Lang }) {
     const t = ui[lang];
     const other = lang === 'en' ? 'pt' : 'en';
     return (
-        <div className={styles.page}>
+        <div className={styles.page} data-paper="">
             <InkDefs />
             <SiteHead lang={lang} title={`${c.title} · ${profile.name}`} description={c.title} path="privacy/" />
             <InkNav lang={lang} switchHref={ui[other].privacyPath} />

@@ -12,7 +12,7 @@ export default function WritingPage({ lang }: { lang: Lang }) {
     const other = lang === 'en' ? 'pt' : 'en';
     const title = lang === 'pt' ? 'Escrita' : 'Writing';
     return (
-        <div className={styles.page}>
+        <div className={styles.page} data-paper="">
             <InkDefs />
             <SiteHead
                 lang={lang}

@@ -40,3 +40,9 @@ masks, so each takes the colour of the text around it (`HandMarks.tsx`).
 `/og-image.jpg` (EN) and `/og-image-pt.jpg` (PT), 1200 × 630: the 1996 engraving, the thesis
 in the site's type and the signature. Made from the files in this folder; to change it, swap the
 engraving or the text and export again at the same size.
+
+- `nib.svg`: the pen-nib pointer (32px, tip at 4,28), used with a mouse once `nib.js` has loaded.
+
+The paper itself is in `../paper/`: `tooth.webp` (the felt-pressed surface and its fibres, a
+1024px tile shown at 512px) and `formation.webp` (the pulp's soft cloudiness, multiplied over
+it at 1400px). Both are made by `scripts/paper.py`.

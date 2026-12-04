@@ -24,7 +24,8 @@ Netlify builds and publishes the `main` branch (see `netlify.toml`).
 | MPGA editions | `content/mpga.json`, how-to in `content/MPGA-README.md` |
 | Styles | `src/components/personal/ink.module.css`; reset and fonts in `src/css/ink.css` |
 | Engravings, pen marks, signature | `public/assets/hand/` (see its README) |
-| The only script (motion, draft, consent, form, films) | `public/ink.js` |
+| The main script (motion, draft, consent, form, films) | `public/ink.js` |
+| The pen nib, its scratch and the ink stains (mouse only, loaded by ink.js) | `public/nib.js` |
 | Contact form email | `src/pages/api/contact.js` |
 
 The pages are static HTML and ship no React runtime (`unstable_runtimeJS: false`); everything

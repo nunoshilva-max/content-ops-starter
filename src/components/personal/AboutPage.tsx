@@ -98,7 +98,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
     const main = profile.experience.filter((item) => !item.more);
     const earlier = profile.experience.filter((item) => item.more);
     return (
-        <div className={styles.page}>
+        <div className={styles.page} data-paper="">
             <InkDefs />
             <SiteHead lang={lang} title={`${a.title} · ${profile.name}`} description={a.description} path={{ en: 'about/', pt: 'sobre/' }} />
             <InkNav lang={lang} switchHref={homeText[other].aboutPath} />

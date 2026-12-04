@@ -4,6 +4,7 @@
    - Motion (only when <html> has .motion, set by the inline script in _document.tsx):
      [data-reveal] engravings are brushed in and [data-draw] lines and pen marks drawn, once,
      the first time they are on screen; the prologue's last drop falls into the hero.
+   - The pen nib and its ink (nib.js, loaded from here with a mouse).
    - The machine's draft toggle, the consent banner, the contact form, the YouTube films,
      and old one-page anchors (/#work) sent on to the CV page. */
 (function () {
@@ -78,6 +79,18 @@
         };
         addEventListener('scroll', check, { passive: true });
         check();
+    }
+
+    /* The pen nib (nib.js): only with a mouse, only when motion is welcome, after the page. */
+    if (motion && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        var nib = function () {
+            var s = document.createElement('script');
+            s.src = '/nib.js';
+            s.async = true;
+            document.head.appendChild(s);
+        };
+        if (document.readyState === 'complete') nib();
+        else addEventListener('load', nib);
     }
 
     /* Show / hide the machine's draft. */
