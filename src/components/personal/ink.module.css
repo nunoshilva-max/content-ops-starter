@@ -219,10 +219,12 @@
     padding: 40px 0 56px;
 }
 
-.frameArt svg {
+.frameArt img {
     display: block;
     width: 100%;
     height: auto;
+    /* The engravings are black on white: multiply lets the paper show through the white. */
+    mix-blend-mode: multiply;
 }
 
 .frameCaption {
@@ -275,7 +277,7 @@
 
 .frame4 .frameArt {
     order: 2;
-    width: min(100%, 300px);
+    width: min(100%, 360px);
 }
 
 @media (min-width: 720px) {
@@ -308,7 +310,7 @@
     }
     .frame4 .frameArt {
         order: 2;
-        width: 300px;
+        width: 360px;
     }
 }
 
@@ -434,30 +436,36 @@
     color: #9b9285;
 }
 
+/* The pen strike, per line of text (it can wrap): the traced stroke as a background, cloned
+   onto every line fragment. */
 .strike {
-    position: absolute;
-    left: -2%;
-    top: 50%;
-    width: 104%;
-    height: 0.6em;
-    transform: translateY(-40%);
-    overflow: visible;
-}
-
-.strike path {
-    fill: none;
-    stroke: var(--accent-on-dark);
-    stroke-width: 3;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
+    background: url(/assets/hand/strike-on-dark.svg) 0 58% / 100% 0.42em no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.1em;
+    margin: 0 -0.1em;
 }
 
 .draftNote {
-    font-family: var(--hand);
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    margin-top: 6px;
     font-size: clamp(26px, 2.6vw, 32px);
     color: var(--accent-on-dark);
     transform: rotate(-2deg);
     transform-origin: left;
+}
+
+/* The traced note: 797 × 202 (EN) and 803 × 196 (PT). */
+.handNote {
+    width: min(11em, 78vw);
+    aspect-ratio: 797 / 202;
+}
+
+.handNotePt {
+    width: min(12em, 82vw);
+    aspect-ratio: 803 / 196;
 }
 
 /* MPGA front page */
@@ -1424,7 +1432,16 @@
     cursor: pointer;
 }
 
-/* Hand-drawn marks (placeholders for Nuno's own strokes; see HandMarks.tsx). */
+/* Hand-drawn marks (traced from pen strokes; see HandMarks.tsx). Each is a mask over the
+   current colour. */
+.handMark {
+    display: inline-block;
+    background-color: currentColor;
+    -webkit-mask: var(--mark) center / 100% 100% no-repeat;
+    mask: var(--mark) center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
 .underlined,
 .circled {
     position: relative;
@@ -1437,49 +1454,27 @@
 
 .handUnderline {
     position: absolute;
-    left: -2%;
-    bottom: -0.04em;
-    width: 104%;
-    height: 0.16em;
-    overflow: visible;
-}
-
-.handUnderline path,
-.handCircle path,
-.handArrow path {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
+    left: -3%;
+    bottom: -0.12em;
+    width: 106%;
+    height: 0.24em;
+    color: var(--accent);
 }
 
 .handCircle {
     position: absolute;
-    left: -14%;
-    top: -45%;
-    width: 128%;
-    height: 190%;
-    overflow: visible;
-    pointer-events: none;
-}
-
-.handCircle path {
-    stroke-width: 1.6;
+    left: -10%;
+    top: -70%;
+    width: 120%;
+    height: 240%;
+    color: var(--accent);
 }
 
 .handArrow {
-    display: inline-block;
-    width: 0.7em;
-    height: 1em;
-    vertical-align: -0.35em;
-    overflow: visible;
-}
-
-.handArrow path {
-    stroke: var(--accent-on-dark);
-    stroke-width: 2;
+    flex: none;
+    width: 0.9em;
+    height: 0.9em;
+    transform: translateY(0.15em);
 }
 
 .signature {

@@ -1,37 +1,39 @@
-// PLACEHOLDER: caligrafia do Nuno.
-// Hand-drawn marks used across the site. Until Nuno's own pen strokes are scanned and vectorised
-// (see public/assets/hand/README.md), these are drawn paths roughened by #rough, and the written
-// words are set in Caveat. Each mark is decorative, so it is hidden from screen readers.
+// Hand-drawn marks used across the site, traced into SVG (public/assets/hand/). Each one is a
+// CSS mask filled with the current colour, so the same stroke can be red on paper or on the
+// dark hero. They are decorative: hidden from screen readers, with the words kept as text.
+import type { Lang } from './profile';
 import styles from './ink.module.css';
+
+function Mark({ name, className }: { name: string; className: string }) {
+    return <span className={`${styles.handMark} ${className}`} style={{ ['--mark' as string]: `url(/assets/hand/${name}.svg)` }} aria-hidden="true" />;
+}
 
 // A quick pen underline, slightly rising, with a hook at the end.
 export function HandUnderline({ className }: { className?: string }) {
-    return (
-        <svg className={`${styles.handUnderline} ${className || ''}`} viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path d="M4 15 C60 11 130 10 200 9 S270 8 292 6 M250 14 C268 12 282 11 296 10" pathLength={1} filter="url(#rough-line)" />
-        </svg>
-    );
+    return <Mark name="underline-1" className={`${styles.handUnderline} ${className || ''}`} />;
 }
 
 // A loose ring drawn around a word, not quite closed.
 export function HandCircle({ className }: { className?: string }) {
-    return (
-        <svg className={`${styles.handCircle} ${className || ''}`} viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path d="M120 8 C60 2 10 14 8 40 C6 66 70 76 120 72 C170 68 196 54 192 34 C188 14 150 6 96 10" pathLength={1} filter="url(#rough)" />
-        </svg>
-    );
+    return <Mark name="circle" className={`${styles.handCircle} ${className || ''}`} />;
 }
 
 // A small arrow curving down, as next to a margin note.
 export function HandArrow({ className }: { className?: string }) {
+    return <Mark name="arrow" className={`${styles.handArrow} ${className || ''}`} />;
+}
+
+// The margin note written over the machine's draft. Screen readers get the words.
+export function HandNote({ lang, text }: { lang: Lang; text: string }) {
     return (
-        <svg className={`${styles.handArrow} ${className || ''}`} viewBox="0 0 40 56" aria-hidden="true" focusable="false">
-            <path d="M14 4 C24 16 26 32 20 48 M10 38 C14 42 18 46 20 49 C24 44 28 40 32 37" pathLength={1} filter="url(#rough)" />
-        </svg>
+        <>
+            <span className={styles.srOnly}>{text}</span>
+            <Mark name={`note-${lang}`} className={`${styles.handNote} ${lang === 'pt' ? styles.handNotePt : ''}`} />
+        </>
     );
 }
 
-// The signature, set in Caveat until the real one is scanned.
+// PLACEHOLDER: assinatura do Nuno. Set in Caveat until a real signature is scanned.
 export function Signature() {
     return (
         <p className={styles.signature} aria-hidden="true">

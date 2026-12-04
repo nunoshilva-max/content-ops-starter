@@ -3,7 +3,7 @@ import ConsentBanner from './ConsentBanner';
 import InkDefs from './InkDefs';
 import SiteHead from './SiteHead';
 import { EditionIndex, formatDate, InkFooter, InkNav, LatestStrip, Rule } from './InkParts';
-import { HandArrow, HandCircle, HandUnderline, Signature } from './HandMarks';
+import { HandArrow, HandCircle, HandNote, HandUnderline, Signature } from './HandMarks';
 import { prologueArt } from './PrologueArt';
 import { editions, profile, tr, Lang } from './profile';
 import { homeText } from './homeText';
@@ -23,7 +23,6 @@ function Prologue({ lang }: { lang: Lang }) {
                 return (
                     <figure key={i} className={`${styles.frame} ${styles[`frame${i + 1}`]}`}>
                         <div className={styles.frameArt}>
-                            {/* PLACEHOLDER: ilustração encomendada */}
                             <Art label={frame.alt} />
                         </div>
                         <figcaption className={styles.frameCaption}>
@@ -56,13 +55,10 @@ function Hero({ lang }: { lang: Lang }) {
             <div className={styles.heroInner}>
                 <div className={styles.draft} id="machine-draft" hidden={!draft}>
                     <p className={styles.draftText}>
-                        <span>{t.draft.text}</span>
-                        <svg className={styles.strike} viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
-                            <path d="M4 13 C120 9 260 12 380 8 S540 11 596 7" pathLength={1} filter="url(#rough)" />
-                        </svg>
+                        <span className={styles.strike}>{t.draft.text}</span>
                     </p>
                     <p className={styles.draftNote}>
-                        {t.draft.note} <HandArrow />
+                        <HandNote lang={lang} text={t.draft.note} /> <HandArrow />
                     </p>
                 </div>
                 <h1 id="thesis" className={styles.thesis}>

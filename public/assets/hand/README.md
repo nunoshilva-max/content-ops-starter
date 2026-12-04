@@ -1,50 +1,43 @@
 # Hand-made assets for nuno-silva.com
 
-The site's craft comes from things made by hand. Until they arrive, the site uses
-stand-ins drawn in code, marked `PLACEHOLDER` in the source. Drop the finished files
-in this folder with the names below (or send them over), and the stand-ins are swapped
-for the real thing.
+The site's craft comes from things drawn by hand. This folder holds them.
 
-## 1. Prologue illustrations (commissioned from an illustrator)
+## 1. Prologue engravings
 
-Four engravings in a hatched, cross-hatched style, black ink on white.
+Four engravings, black hatching on white, one flat red detail each. Generated from the
+prompts in the Phase 4 notes, then toned so the paper texture becomes pure white, the black
+becomes the site's ink (#1B1A17) and the red becomes exactly #B23A2B.
 
-| File                 | Scene                                                                 |
-|----------------------|-----------------------------------------------------------------------|
-| `frame-1996.svg`     | A heavy CRT monitor on a desk, a CD-ROM beside it, the sound of a dial-up modem |
-| `frame-1998.svg`     | A tall Expo'98 information kiosk; a hand reaching to touch a screen for the first time |
-| `frame-screens.svg`  | Screens of every size (monitors, laptops, tablets, phones) crowding the frame |
-| `frame-drop.svg`     | A single drop of ink about to fall                                     |
+| Files                          | Scene                                               |
+|--------------------------------|-----------------------------------------------------|
+| `frame-1996-{720,1200}.{avif,webp}`    | CRT monitor, CD-ROM, modem (red: its sound)  |
+| `frame-1998-{720,1200}.{avif,webp}`    | Expo'98 kiosk, a first touch (red: the touch) |
+| `frame-screens-{720,1200}.{avif,webp}` | Screens multiplying (red: one phone)          |
+| `frame-drop-{720,1200}.{avif,webp}`    | A drop of ink about to fall                   |
 
-- **Size:** 1600 × 1200 px (4:3), the same framing as the stand-ins.
-- **Format:** SVG (preferred, lightest and sharpest) or transparent PNG.
-- **Colour:** black ink only, on a transparent background. One small detail per frame
-  may be marked for the red accent (the modem's sound, the first touch, one phone); a
-  separate layer or a note to say which is enough.
-- **Line:** real pen or brush texture is welcome; the site no longer needs to roughen it.
-- Stand-ins live in `src/components/personal/PrologueArt.tsx`. Each frame already has a
-  description of its scene for screen readers (`src/components/personal/homeText.ts`).
+They are shown with `mix-blend-mode: multiply`, so their white takes the colour of the paper.
+Used in `src/components/personal/PrologueArt.tsx`; descriptions for screen readers live in
+`homeText.ts`. To replace one, keep the 4:3 framing and the file names.
 
-## 2. Nuno's handwriting
+## 2. Handwriting
 
-Written with a black pen or fine marker on plain white paper, photographed with a phone
-in good daylight, flat and straight on. Several attempts of each, so the best can be picked.
+Traced into SVG with potrace (one filled path each, no colour). The site uses them as CSS
+masks, so each takes the colour of the text around it (`HandMarks.tsx`).
 
-| File                        | What to write or draw                                   | Where it goes                          |
-|-----------------------------|---------------------------------------------------------|----------------------------------------|
-| `note-say-what-you-mean.svg`| "no. say what you mean"                                 | Over the machine's draft, on the home page |
-| `note-pt.svg`               | "não. diz o que queres dizer"                           | Same, on the Portuguese home page       |
-| `arrow.svg`                 | A small arrow curving down                              | After that note                         |
-| `underline-1.svg`, `underline-2.svg` | Two quick underlines, about 10 cm long         | Under "talk." / "falar." and as link underlines |
-| `circle.svg`                | A loose ring, as if circling a word                     | Around "Latest edition"                  |
-| `signature.svg`             | Your signature, "Nuno"                                  | After the About text and "Who I am"     |
+| File               | Mark                                  | Where                                  |
+|--------------------|---------------------------------------|----------------------------------------|
+| `note-en.svg`      | "no. say what you mean"               | Over the machine's draft (home, EN)    |
+| `note-pt.svg`      | "não. diz o que queres dizer"         | Same, PT                               |
+| `arrow.svg`        | Small arrow curving down              | After the note                         |
+| `underline-1.svg`  | Underline with a hook                 | Under "talk." / "falar."               |
+| `underline-2.svg`  | Long underline                        | Source of the strike                   |
+| `strike-on-dark.svg` | `underline-2` filled #E0604C        | Strikes out the machine's draft        |
+| `circle.svg`       | Loose ring                            | Around "Latest edition"                |
 
-- **Vectorising:** trace the photos into SVG, for example with potrace
-  (`potrace photo.bmp -s -o note.svg`) or Inkscape's Trace Bitmap. Keep only black.
-- Stand-ins live in `src/components/personal/HandMarks.tsx` (drawn strokes) and use the
-  Caveat typeface for words.
+Still missing: **the signature** ("Nuno"), set in Caveat until a real one arrives
+(`signature.svg`, traced the same way).
 
 ## 3. Share image
 
-A new Open Graph image in the ink style (1200 × 630 px), used when the site is shared on
-LinkedIn and elsewhere. It can be made from the first prologue engraving once it exists.
+Still missing: an Open Graph image in the ink style (1200 × 630 px), e.g. the 1996 engraving
+on the right half with the name set in the site's type on the left.
