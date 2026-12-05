@@ -5,7 +5,7 @@
      [data-reveal] engravings are brushed in and [data-draw] lines and pen marks drawn, once,
      the first time they are on screen; the prologue's last drop falls into the hero.
    - The menu bar that comes back when the reader scrolls up.
-   - The pen nib and its ink (nib.js, loaded from here with a mouse).
+   - The pen nib and its ink (nib.js, loaded from here once the page is in).
    - The machine's draft toggle, the consent banner, the contact form, the YouTube films,
      and old one-page anchors (/#work) sent on to the CV page. */
 (function () {
@@ -110,8 +110,8 @@
         });
     }
 
-    /* The pen nib (nib.js): only with a mouse, only when motion is welcome, after the page. */
-    if (motion && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    /* The pen nib and its ink (nib.js): only when motion is welcome, after the page. */
+    if (motion) {
         var nib = function () {
             var s = document.createElement('script');
             s.src = '/nib.js';
