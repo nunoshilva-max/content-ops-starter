@@ -1,12 +1,14 @@
-/* nuno-silva.com: the nib. Loaded by ink.js once the page has loaded, and only with a mouse and
-   when motion is welcome; nothing on the page depends on it.
+/* nuno-silva.com: the nib. Loaded by ink.js once the page has loaded, when motion is welcome;
+   nothing on the page depends on it.
 
+   With a mouse:
    - The pointer is a pen nib. Moving it scratches a faint line across the sheet that dries away.
-   - Rest it in one place for two seconds and the nib starts to bleed: the ink soaks into the
+   - Rest it in one place for a second and the nib starts to bleed: the ink soaks into the
      cotton, runs along its fibres and leaves a brown tide where the water got ahead of the dye.
      It stops when the nib moves on or runs dry.
    - Pass through a stain while it is still wet and the nib picks the ink up: for a while it
      writes for real, until it is dry again.
+   On a touch screen, a tap (not a swipe) lets a drop of ink fall where the finger touched.
    Stains and written lines fade away ten seconds after they were made: the sheet clears itself. */
 (function () {
     'use strict';
@@ -14,13 +16,17 @@
     var page = doc.querySelector('[data-paper]');
     if (!page || !window.requestAnimationFrame || !window.Float32Array) return;
 
-    var DWELL = 2000, STILL = 5; // ms at rest before the ink comes; px of tremor allowed
+    var DWELL = 1000, STILL = 5; // ms at rest before the ink comes; px of tremor allowed
     var CELL = 2, G = 200; // a stain is simulated on a 200 x 200 grid of 2px cells
     var MAX_STAINS = 14, LIFE = 1400; // stains at once; ms a scratch takes to dry away
     var HOLD = 10000, FADE = 3000; // ms a stain or a written line stays, then takes to fade
     var INK = [27, 26, 23], TIDE = [112, 84, 60];
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     var AVOID = '[data-dark], form, [data-consent], iframe, button, input, textarea, select';
+    // On dense screens a 2px cell spans several pixels; a touch of blur keeps the edge ink, not mosaic.
+    var SOFT = (window.devicePixelRatio || 1) > 1.5 ? ';filter:blur(0.8px)' : '';
+    var mouse = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var FEED_REST = 4000, FEED_TAP = 260; // steps of ink: a resting nib, a tapped drop
 
     /* The ink sits on the page in a layer as tall as the page, with its origin on the centre
        line, so it stays on the words it fell on when the window is resized. */
@@ -34,22 +40,23 @@
     trail.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:41';
     layer.appendChild(sheet);
     doc.body.appendChild(layer);
-    doc.body.appendChild(trail);
+    if (mouse) doc.body.appendChild(trail);
     var tctx = trail.getContext('2d');
     var mid = 0;
     var size = function () {
         var w = root.clientWidth, h = innerHeight;
         mid = w / 2;
+        layer.style.height = page.offsetTop + page.offsetHeight + 'px';
+        if (!mouse) return;
         trail.width = w * dpr;
         trail.height = h * dpr;
         trail.style.width = w + 'px';
         trail.style.height = h + 'px';
-        layer.style.height = page.offsetTop + page.offsetHeight + 'px';
     };
     size();
     addEventListener('resize', size);
     if (window.ResizeObserver) new ResizeObserver(size).observe(page);
-    root.classList.add('nib');
+    if (mouse) root.classList.add('nib');
 
     /* Lines written with real ink go onto 512px tiles, made as the pen reaches them. */
     var TILE = 512, tiles = {};
@@ -135,7 +142,7 @@
        spreading slows and stops by itself. */
     var D = 0.16, DRY = 0.003, GATE = 0.05, LAG = 0.9, EVAP = 0.00013, FEED = 0.16, BIND = 0.006, STEPS = 5;
     var stains = [], live = [];
-    var Stain = function (x, y) {
+    var Stain = function (x, y, feed) {
         var n = G * G, half = (G * CELL) / 2, c = doc.createElement('canvas');
         this.x = x;
         this.y = y;
@@ -148,9 +155,10 @@
         this.k = this.k0 = fibres();
         this.box = [G / 2 - 2, G / 2 - 2, G / 2 + 2, G / 2 + 2];
         this.feeding = true;
+        this.feed = feed;
         this.t = 0;
         c.width = c.height = G;
-        c.style.cssText = 'position:absolute;left:' + (x - half) + 'px;top:' + (y - half) + 'px;width:' + G * CELL + 'px;height:' + G * CELL + 'px';
+        c.style.cssText = 'position:absolute;left:' + (x - half) + 'px;top:' + (y - half) + 'px;width:' + G * CELL + 'px;height:' + G * CELL + 'px' + SOFT;
         sheet.appendChild(c);
         this.ctx = c.getContext('2d');
         this.img = this.ctx.createImageData(G, G);
@@ -176,7 +184,7 @@
             // The nib lets go of a drop at first, then a steady thread of ink.
             var f = FEED * (0.45 + 1.6 * Math.exp(-this.t / 150));
             for (y = -1; y <= 1; y++) for (x = -1; x <= 1; x++) { w[c + y * G + x] += f; p[c + y * G + x] += f; }
-            if (++this.t > 4000) this.feeding = false;
+            if (++this.t > this.feed) this.feeding = false;
         }
         var flow = function (i, j, r) {
             var a = w[i], o = w[j], s = i, d = j, t;
@@ -304,12 +312,35 @@
         if (selection && !selection.isCollapsed) return;
         var under = doc.elementFromPoint(clientX, clientY);
         if (!under || under.closest(AVOID)) return;
-        var st = new Stain(clientX - mid, clientY + scrollY);
-        rest = st;
+        rest = drop(clientX, clientY, FEED_REST);
+    };
+    var drop = function (x, y, feed) {
+        var st = new Stain(x - mid, y + scrollY, feed);
         stains.push(st);
         live.push(st);
         wake();
+        return st;
     };
+
+    /* A tap: the finger comes down and up in the same place, quickly. A swipe, a long press or
+       a tap on a link or a button is left alone. */
+    var touch = null;
+    addEventListener('pointerdown', function (e) {
+        touch = e.pointerType === 'mouse' || !e.isPrimary ? null : { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+    }, { passive: true });
+    addEventListener('pointercancel', function () { touch = null; }, { passive: true });
+    addEventListener('pointerup', function (e) {
+        var t = touch;
+        touch = null;
+        if (!t || t.id !== e.pointerId || performance.now() - t.t > 450) return;
+        if (Math.abs(e.clientX - t.x) + Math.abs(e.clientY - t.y) > 12) return;
+        if (doc.hidden || stains.length >= MAX_STAINS) return;
+        var under = doc.elementFromPoint(e.clientX, e.clientY);
+        if (!under || under.closest(AVOID + ', a, label, summary, [role=button]')) return;
+        drop(e.clientX, e.clientY, FEED_TAP);
+    }, { passive: true });
+
+    if (!mouse) return;
     var wait = function () {
         if (timer) clearTimeout(timer);
         timer = setTimeout(bleed, DWELL);
@@ -346,7 +377,7 @@
         broken = false;
         points.push(pt);
         last = pt;
-        // The three seconds start again whenever the nib really moves, not at every tremor.
+        // The second starts again whenever the nib really moves, not at every tremor.
         if (!anchor || pt.brk || Math.abs(pt.x - anchor.x) + Math.abs(pt.y - anchor.y) > STILL) { anchor = pt; wait(); }
         wake();
     }, { passive: true });
